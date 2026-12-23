@@ -261,6 +261,8 @@
     }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
     .field { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: block; }
+    .fieldset .field-label { width: 100%; }
 
     .field-label {
       display: block;
@@ -665,35 +667,41 @@
             <input class="input" type="text" id="kakao" name="kakao" autocomplete="off" placeholder="e.g. KakaoTalk ID or phone number" data-i18n-placeholder="ph.kakao" aria-describedby="kakao-help">
           </div>
 
-          <fieldset class="field" id="interest-field" aria-describedby="interest-err">
-            <legend class="field-label"><span data-i18n="q.interest">What are you interested in? (Select all that apply)</span><span class="req" aria-hidden="true">*</span></legend>
-            <div class="pills" id="interest-pills"></div>
-            <p class="field-error" id="interest-err" role="alert" hidden></p>
-          </fieldset>
+          <div class="field">
+            <fieldset class="fieldset" id="interest-field" aria-describedby="interest-err">
+              <legend class="field-label"><span data-i18n="q.interest">What are you interested in? (Select all that apply)</span><span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills" id="interest-pills"></div>
+              <p class="field-error" id="interest-err" role="alert" hidden></p>
+            </fieldset>
+          </div>
 
-          <fieldset class="field" id="lang-field" aria-describedby="lang-err">
-            <legend class="field-label"><span data-i18n="q.lang">Preferred Language</span><span class="req" aria-hidden="true">*</span></legend>
-            <div class="pills" id="language-pills"></div>
-            <p class="field-error" id="lang-err" role="alert" hidden></p>
-          </fieldset>
+          <div class="field">
+            <fieldset class="fieldset" id="lang-field" aria-describedby="lang-err">
+              <legend class="field-label"><span data-i18n="q.lang">Preferred Language</span><span class="req" aria-hidden="true">*</span></legend>
+              <div class="pills" id="language-pills"></div>
+              <p class="field-error" id="lang-err" role="alert" hidden></p>
+            </fieldset>
+          </div>
 
           <div class="field">
             <label class="field-label" for="goals"><span data-i18n="q.goals">Tell us about your goals or questions</span></label>
             <textarea class="textarea" id="goals" name="goals" rows="5" placeholder="Share as much or as little as you like." data-i18n-placeholder="ph.goals"></textarea>
           </div>
 
-          <fieldset class="field" id="consent-field" aria-describedby="consent-err">
-            <legend class="field-label"><span data-i18n="q.consent">Consent to Collection and Use of Personal Information (Required)</span><span class="req" aria-hidden="true">*</span></legend>
-            <div class="consent-box">
-              <p class="consent-text" data-i18n="consent.body">Purpose of collection and use: scheduling and replying to your free 20-minute consultation or program enquiry. Items collected: name, email address, and (if provided) KakaoTalk ID / phone. Retention and use period: deleted promptly once the consultation or enquiry is completed, or immediately upon your deletion request. Right to refuse: you have the right to refuse consent; however, we cannot schedule a consultation or reply to your enquiry without your contact details.</p>
-            </div>
-            <label class="pill pill-consent" for="consent">
-              <input type="checkbox" id="consent" name="consent" value="I agree / 동의합니다 / 我同意">
-              <span class="pill-box" aria-hidden="true"></span>
-              <span class="pill-text" data-i18n="consent.check">I agree</span>
-            </label>
-            <p class="field-error" id="consent-err" role="alert" hidden></p>
-          </fieldset>
+          <div class="field">
+            <fieldset class="fieldset" id="consent-field" aria-describedby="consent-err">
+              <legend class="field-label"><span data-i18n="q.consent">Consent to Collection and Use of Personal Information (Required)</span><span class="req" aria-hidden="true">*</span></legend>
+              <div class="consent-box">
+                <p class="consent-text" data-i18n="consent.body">Purpose of collection and use: scheduling and replying to your free 20-minute consultation or program enquiry. Items collected: name, email address, and (if provided) KakaoTalk ID / phone. Retention and use period: deleted promptly once the consultation or enquiry is completed, or immediately upon your deletion request. Right to refuse: you have the right to refuse consent; however, we cannot schedule a consultation or reply to your enquiry without your contact details.</p>
+              </div>
+              <label class="pill pill-consent" for="consent">
+                <input type="checkbox" id="consent" name="consent" value="I agree / 동의합니다 / 我同意">
+                <span class="pill-box" aria-hidden="true"></span>
+                <span class="pill-text" data-i18n="consent.check">I agree</span>
+              </label>
+              <p class="field-error" id="consent-err" role="alert" hidden></p>
+            </fieldset>
+          </div>
         </div>
 
         <p class="send-error" id="send-error" role="alert" hidden></p>
