@@ -639,7 +639,7 @@
       <p class="lede" data-i18n="hero.lede">Every engagement begins with a free 20-minute consultation. This short form is a pre-consultation and program enquiry — share a little about yourself and what you're interested in, and we'll reply within 1–2 business days.</p>
       <p class="chat-line">
         <span data-i18n="hero.prefer">Prefer to chat directly?</span>
-        <a href="https://pf.kakao.com/_xfDVxmX/chat" target="_blank" rel="noopener"><span data-i18n="hero.kakao">Message us on KakaoTalk 1:1 Chat</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="https://pf.kakao.com/_xfDVxmX/chat" target="_blank" rel="noopener"><span data-i18n="hero.kakao">Message us on KakaoTalk 1:1 Chat</span>&#8288;<span class="arrow" aria-hidden="true">→</span></a>
       </p>
     </section>
 
@@ -921,6 +921,9 @@
         });
         document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
           el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach(function (el) {
+          el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria-label")));
         });
         document.querySelectorAll("[data-opt-label]").forEach(function (el) {
           var idx = Number(el.getAttribute("data-opt-label"));
