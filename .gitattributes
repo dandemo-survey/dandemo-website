@@ -1,0 +1,7 @@
+# Normalise text line endings; keep image assets as normal git blobs
+# (no Git LFS, so GitHub Pages and Actions checkouts serve the files directly).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

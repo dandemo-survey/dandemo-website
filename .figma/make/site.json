@@ -1,0 +1,15 @@
+{
+  "title": "DandeMo — Transforming Resilience into Opportunity",
+  "description": "DandeMo is a Seoul-based consultancy supporting multicultural and migrant women in South Korea with integration, mental wellbeing and career development — and helping organizations build inclusive workplaces.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "openGraph": {
+    "image": "https://dandemo.page/og-image.jpg"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
