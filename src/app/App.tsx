@@ -1850,7 +1850,7 @@ function Contact() {
           <div className="border-t border-border lg:border-t-0 lg:border-l pt-8 lg:pt-0 lg:pl-12" style={{ fontFamily: "'Jost', sans-serif" }}>
             <h3 className="text-sm tracking-[0.2em] uppercase text-primary font-medium mb-6">Connect with us</h3>
             {[
-              { title: "Start a conversation", description: "Have an idea, an enquiry or an interest in working together? Tell us a little about what you're looking for.", label: "Request a 20-minute discovery call", href: "https://docs.google.com/forms/d/e/1FAIpQLSfIyrDAYINBPCvpp2_QXgQxuowlKHWHIYO3F2LeIVWHeTlccg/viewform?usp=header", style: "border border-primary bg-primary text-primary-foreground hover:bg-transparent hover:text-primary active:bg-transparent active:text-primary" },
+              { title: "Start a conversation", description: "Have an idea, an enquiry or an interest in working together? Tell us a little about what you're looking for.", label: "Request a 20-minute discovery call", href: "./consult/", style: "border border-primary bg-primary text-primary-foreground hover:bg-transparent hover:text-primary active:bg-transparent active:text-primary" },
               { title: "Chat with us", description: "Prefer a more informal conversation? Connect with us directly through KakaoTalk.", label: "KakaoTalk 1:1 Chat", href: "http://pf.kakao.com/_xfDVxmX/chat", style: "border border-primary text-primary hover:bg-primary hover:text-primary-foreground" },
             ].map(({ title, description, label, href, style }) => (
               <div key={title} className="max-w-lg last:mt-8 last:border-t last:border-border last:pt-8">
