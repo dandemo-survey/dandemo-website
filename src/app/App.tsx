@@ -1060,12 +1060,30 @@ function Corporate({ lang }: SectionProps) {
               >
                 {offer.body}
               </p>
-              <p
-                className="text-muted-foreground text-[16px]"
-                style={{ fontFamily: SANS }}
-              >
-                {offer.tags}
-              </p>
+              <div className="mt-auto">
+                <p
+                  className="text-muted-foreground text-[16px]"
+                  style={{ fontFamily: SANS }}
+                >
+                  {offer.tags}
+                </p>
+                {"featuredProgram" in offer && (
+                  <div className="mt-5 border-t border-border pt-4">
+                    <p
+                      className="text-xs tracking-[0.2em] text-muted-foreground uppercase mb-1.5"
+                      style={{ fontFamily: SANS, fontWeight: 500 }}
+                    >
+                      {offer.featuredLabel}
+                    </p>
+                    <p
+                      className="text-[18px] leading-snug text-primary"
+                      style={{ fontFamily: SANS, fontWeight: 500 }}
+                    >
+                      {offer.featuredProgram}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>

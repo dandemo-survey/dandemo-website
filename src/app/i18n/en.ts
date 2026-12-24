@@ -307,7 +307,7 @@ export const en = {
         title: "Attract — Access Multicultural Talent",
         body:
           "Connect with a curated network of qualified multicultural and multilingual women professionals across South Korea. Whether you are hiring, building diverse talent pipelines or seeking specialist capabilities, DandeMo helps you connect with talent that may otherwise remain out of reach.",
-        tags: "Talent sourcing · Candidate referrals · Talent matching",
+        tags: "Talent insights · Community connections · Inclusive talent strategies",
       },
       {
         icon: "02",
@@ -315,6 +315,8 @@ export const en = {
         body:
           "Help multicultural employees and teams navigate cultural differences, communication and workplace expectations with greater confidence. DandeMo works with HR and leaders to create practical, culturally informed approaches to inclusion and integration.",
         tags: "Cross-cultural onboarding · Inclusive leadership training · Team workshops",
+        featuredLabel: "Featured Program",
+        featuredProgram: "Leading Across Cultures",
       },
       {
         icon: "03",
@@ -322,6 +324,8 @@ export const en = {
         body:
           "Turn multicultural talent into long-term organizational capability. DandeMo supports employees, managers and leaders with practical development that strengthens confidence, career growth and cross-cultural capability.",
         tags: "Career development · Coaching · Mentoring · Multicultural leadership",
+        featuredLabel: "Featured Program",
+        featuredProgram: "Multicultural Talent Readiness",
       },
       {
         icon: "04",
@@ -329,6 +333,8 @@ export const en = {
         body:
           "Help multicultural employees feel supported, connected and able to thrive. DandeMo brings culturally responsive wellbeing and psychosocial support into the workplace, helping organizations create the conditions where people want to stay.",
         tags: "Employee wellbeing · Psychosocial support · Cultural adaptation · Career support",
+        featuredLabel: "Featured Program",
+        featuredProgram: "Building Belonging & Resilience",
       },
     ],
     measureHeading: "Measure what matters",
@@ -341,7 +347,7 @@ export const en = {
     measureTags:
       "Impact assessment · Employee insights · Inclusion metrics · SDG alignment",
     ctaLead:
-      "Ready to partner with DandeMo? Explore what your organization needs.",
+      "Ready to partner with DandeMo? Explore what your organization needs and a pilot program.",
     ctaLink: "Talk to our team",
   },
   resources: {

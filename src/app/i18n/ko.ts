@@ -305,7 +305,7 @@ export const ko: Content = {
         title: "유치 — 다문화 인재와 만나기",
         body:
           "한국 전역의 역량 있는 다문화·다언어 여성 전문가 네트워크와 연결해 드립니다. 채용을 준비 중이든, 다양한 인재 파이프라인을 만들고 있든, 특별한 역량을 찾고 있든, DandeMo가 평소에는 닿기 어려웠던 인재와 이어 드립니다.",
-        tags: "인재 서칭 · 후보자 추천 · 인재 매칭",
+        tags: "인재 인사이트 · 커뮤니티 네트워크 · 포용적 인재 전략",
       },
       {
         icon: "02",
@@ -313,6 +313,8 @@ export const ko: Content = {
         body:
           "다문화 직원과 팀이 문화 차이, 소통, 일터의 기대치를 더 자신 있게 헤쳐 나갈 수 있도록 돕습니다. DandeMo는 인사팀과 리더들과 함께 문화적 맥락을 반영한 실질적인 포용·정착 방안을 만듭니다.",
         tags: "문화 간 온보딩 · 포용적 리더십 교육 · 팀 워크숍",
+        featuredLabel: "대표 프로그램",
+        featuredProgram: "Leading Across Cultures",
       },
       {
         icon: "03",
@@ -320,6 +322,8 @@ export const ko: Content = {
         body:
           "다문화 인재를 조직의 장기적인 역량으로 키웁니다. DandeMo는 직원, 관리자, 리더가 자신감, 커리어 성장, 문화 간 역량을 함께 키울 수 있도록 실질적인 성장 프로그램을 지원합니다.",
         tags: "커리어 개발 · 코칭 · 멘토링 · 다문화 리더십",
+        featuredLabel: "대표 프로그램",
+        featuredProgram: "Multicultural Talent Readiness",
       },
       {
         icon: "04",
@@ -327,6 +331,8 @@ export const ko: Content = {
         body:
           "다문화 직원이 지지받고 연결되어 있다고 느끼며 성장할 수 있도록 돕습니다. DandeMo는 문화를 반영한 마음 건강·심리사회적 지원을 일터 안으로 가져와, 사람들이 머물고 싶어 하는 환경을 조직이 만들도록 함께합니다.",
         tags: "직원 웰빙 · 심리사회적 지원 · 문화 적응 · 커리어 지원",
+        featuredLabel: "대표 프로그램",
+        featuredProgram: "Building Belonging & Resilience",
       },
     ],
     measureHeading: "중요한 것을 측정합니다",
@@ -338,8 +344,8 @@ export const ko: Content = {
       "단 한 번의 워크숍부터 지속적인 지원까지, DandeMo는 조직의 필요에 맞춰 협업의 형태를 설계합니다. 먼저 짧은 상담으로 알맞은 접근과 범위를 함께 살펴보시기 바랍니다.",
     measureTags: "임팩트 평가 · 직원 인사이트 · 포용 지표 · SDG 연계",
     ctaLead:
-      "DandeMo와 파트너가 될 준비가 되셨습니까? 조직에 필요한 것을 함께 살펴보겠습니다.",
-    ctaLink: "팀과 이야기하기",
+      "DandeMo와 함께할 준비가 되셨습니까? 조직에 필요한 사항과 파일럿 프로그램을 살펴보시기 바랍니다.",
+    ctaLink: "팀에 문의하기",
   },
   resources: {
     eyebrow: "인사이트",
