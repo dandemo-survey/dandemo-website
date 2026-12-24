@@ -4,9 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  // Relative base so the same build works on https://dandemo-survey.github.io/dandemo-website/
-  // and later on the root custom domain https://dandemo.page/ (Figma Make overrides base itself).
-  base: './',
+  // The site is served from the root of the custom domain https://dandemo.page/ and has two
+  // static entry points — / (English) and /ko/ (Korean) — so assets use root-absolute URLs
+  // (e.g. /assets/…, /favicon.png) that resolve identically from both depths.
+  base: '/',
   plugins: [
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
@@ -22,4 +23,13 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        ko: path.resolve(__dirname, 'ko/index.html'),
+      },
+    },
+  },
 })

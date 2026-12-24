@@ -1,3 +1,65 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Type stacks: Latin renders in Playfair Display / Jost, Hangul falls through to Noto Serif KR / Noto Sans KR. */
+:root {
+  --font-serif: 'Playfair Display', 'Noto Serif KR', 'Noto Sans KR', Georgia, serif;
+  --font-sans: 'Jost', 'Noto Sans KR', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Korean typography: clean word wrapping (keep-all) and comfortable line heights. */
+html[lang='ko'] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+}
+
+html[lang='ko'] h1,
+html[lang='ko'] h2,
+html[lang='ko'] h3,
+html[lang='ko'] h4 {
+  word-break: keep-all;
+  letter-spacing: -0.01em;
+}
+
+html[lang='ko'] h1 {
+  line-height: 1.22;
+  font-size: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  html[lang='ko'] h1 {
+    font-size: 3.6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  html[lang='ko'] h1 {
+    font-size: 4.5rem;
+  }
+}
+
+html[lang='ko'] h2 {
+  line-height: 1.32;
+}
+
+html[lang='ko'] h3 {
+  line-height: 1.4;
+}
+
+/* Wide uppercase tracking is tuned for Latin; keep Korean eyebrows airy but compact. */
+html[lang='ko'] [class*='tracking-['] {
+  letter-spacing: 0.06em;
+}
+
+/* Hangul has no true italics: emphasize with weight instead of a synthetic slant. */
+html[lang='ko'] em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+html[lang='ko'] .italic,
+html[lang='ko'] [style*='italic'] {
+  font-style: normal !important;
+}
