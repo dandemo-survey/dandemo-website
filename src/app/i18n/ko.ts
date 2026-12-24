@@ -15,7 +15,7 @@ export const ko: Content = {
       { label: "기업·조직", href: "#corporate" },
       { label: "인사이트", href: "#resources" },
       { label: "소개", href: "#about" },
-      { label: "멤버십", href: "#membership" },
+      { label: "커뮤니티", href: "#community" },
     ],
     cta: "상담 예약",
   },
@@ -241,6 +241,24 @@ export const ko: Content = {
     onboardingLead:
       "모든 NURI Circle 플랜에는 무료 20분 온보딩 통화가 포함되어 있습니다.",
     onboardingLink: "궁금한 점이 있으십니까? 편하게 알려 주시기 바랍니다",
+  },
+  community: {
+    eyebrow: "함께 성장하기",
+    titleLine: "함께 성장할 기회를",
+    titleEm: "살펴보시기 바랍니다",
+    items: [
+      { title: "Nuri Circle", description: "커뮤니티 모임과 의미 있는 대화" },
+      { title: "워크숍", description: "실질적인 배움과 자기 계발" },
+      { title: "상담 및 코칭", description: "삶과 커리어 전환을 위한 맞춤형 지원" },
+      { title: "자기 발견 도구", description: "나만의 강점과 문화적응력 탐색" },
+      { title: "커리어 개발", description: "다음 커리어 단계를 위한 준비" },
+    ],
+    closing: "각자의 속도에 맞춰 다음 걸음을 내디뎌 보시기 바랍니다.",
+    ctas: [
+      { label: "커뮤니티 참여하기", href: "https://tools.dandemo.page/community-hub/" },
+      { label: "자료 살펴보기", href: "#resources" },
+      { label: "문의하기", href: "#contact" },
+    ],
   },
   mission: {
     eyebrow: "우리의 미션",
@@ -583,7 +601,7 @@ export const ko: Content = {
         links: [
           { label: "단데모 소개", href: "#about" },
           { label: "이야기", href: "#stories" },
-          { label: "멤버십", href: "#membership" },
+          { label: "커뮤니티", href: "#community" },
           { label: "인사이트", href: "#resources" },
         ],
       },

@@ -14,7 +14,7 @@ export const en = {
       { label: "For Organizations", href: "#corporate" },
       { label: "Insights", href: "#resources" },
       { label: "About", href: "#about" },
-      { label: "Membership", href: "#membership" },
+      { label: "Community", href: "#community" },
     ],
     cta: "Book a Call",
   },
@@ -244,6 +244,24 @@ export const en = {
     onboardingLead:
       "Every NURI Circle plan includes a free 20-minute onboarding call.",
     onboardingLink: "Questions? Let us know",
+  },
+  community: {
+    eyebrow: "Grow With Us",
+    titleLine: "Explore opportunities to",
+    titleEm: "grow with us",
+    items: [
+      { title: "Nuri Circle", description: "Community gatherings and meaningful conversations" },
+      { title: "Workshops", description: "Practical learning and personal development" },
+      { title: "Counseling & Coaching", description: "Personalized support for life and career transitions" },
+      { title: "Self-Discovery Tools", description: "Explore your strengths and cultural adaptability" },
+      { title: "Career Development", description: "Prepare for your next professional chapter" },
+    ],
+    closing: "Take the next step at your own pace.",
+    ctas: [
+      { label: "Join Our Community", href: "https://tools.dandemo.page/community-hub/" },
+      { label: "Explore Our Resources", href: "#resources" },
+      { label: "Connect With Us", href: "#contact" },
+    ],
   },
   mission: {
     eyebrow: "Our Mission",
@@ -586,7 +604,7 @@ export const en = {
         links: [
           { label: "About", href: "#about" },
           { label: "Stories", href: "#stories" },
-          { label: "Membership", href: "#membership" },
+          { label: "Community", href: "#community" },
           { label: "Insights", href: "#resources" },
         ],
       },

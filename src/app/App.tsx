@@ -24,6 +24,10 @@ const TEAM_MEDIA = [
 
 type SectionProps = { lang: Lang };
 
+// Flip to true to bring back the old NURI Circle pricing tiers in place of the Community section.
+// The “membership” copy in src/app/i18n/en.ts and ko.ts is kept intact for that purpose.
+const SHOW_MEMBERSHIP_PRICING = false;
+
 function LanguageSwitch({ lang, className = "" }: { lang: Lang; className?: string }) {
   const c = content[lang];
   const order: Lang[] = ["en", "ko"];
@@ -779,6 +783,92 @@ function Membership({ lang }: SectionProps) {
             <strong>{c.membership.onboardingLink}</strong>
           </a>
         </p>
+      </div>
+    </section>
+  );
+}
+
+function Community({ lang }: SectionProps) {
+  const c = content[lang];
+  return (
+    <section id="community" className="py-24 lg:py-32 bg-background">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_56%] lg:gap-20 lg:items-start">
+          <div>
+            <p
+              className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
+              style={{ fontFamily: SANS, fontWeight: 500 }}
+            >
+              {c.community.eyebrow}
+            </p>
+            <h2
+              className="text-4xl lg:text-5xl text-primary leading-tight"
+              style={{ fontFamily: SERIF, fontWeight: 400 }}
+            >
+              {c.community.titleLine}<br />
+              <em>{c.community.titleEm}</em>
+            </h2>
+            <p
+              className="mt-8 max-w-sm text-xl lg:text-2xl italic text-primary/80 leading-snug"
+              style={{ fontFamily: SERIF, fontWeight: 400 }}
+            >
+              {c.community.closing}
+            </p>
+          </div>
+
+          <ul className="border-t border-border">
+            {c.community.items.map((item, i) => (
+              <li key={item.title} className="flex gap-5 sm:gap-8 border-b border-border py-6">
+                <span
+                  aria-hidden="true"
+                  className="w-7 shrink-0 pt-1.5 text-xs tracking-[0.2em] text-accent"
+                  style={{ fontFamily: SANS, fontWeight: 500 }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h3
+                    className="text-xl lg:text-2xl text-primary leading-snug"
+                    style={{ fontFamily: SERIF, fontWeight: 400 }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="mt-1.5 text-[16px] leading-relaxed text-foreground/70"
+                    style={{ fontFamily: SANS, fontWeight: 300 }}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          {c.community.ctas.map((cta, i) => {
+            const external = /^https?:\/\//.test(cta.href);
+            const primary = i === 0;
+            return (
+              <a
+                key={cta.label}
+                href={cta.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`inline-flex w-full sm:w-auto items-center justify-center gap-3 px-7 py-4 text-sm tracking-wide whitespace-nowrap transition-colors duration-300 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
+                  primary
+                    ? "bg-primary text-primary-foreground hover:bg-accent"
+                    : "border border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                }`}
+                style={{ fontFamily: SANS, fontWeight: 500 }}
+              >
+                {cta.label}
+                {primary && (
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 group-hover:translate-x-1 transition-transform" />
+                )}
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -1781,7 +1871,7 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
       <Resources lang={lang} />
       <About lang={lang} />
       <Stories lang={lang} />
-      <Membership lang={lang} />
+      {SHOW_MEMBERSHIP_PRICING ? <Membership lang={lang} /> : <Community lang={lang} />}
       <Contact lang={lang} />
       <Footer lang={lang} />
     </div>
