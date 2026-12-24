@@ -809,7 +809,7 @@ function Community({ lang }: SectionProps) {
               <em>{c.community.titleEm}</em>
             </h2>
             <p
-              className="mt-7 max-w-md text-[18px] lg:text-[19px] leading-relaxed text-foreground/70"
+              className="mt-6 max-w-md text-[18px] lg:text-[19px] leading-relaxed text-foreground/70"
               style={{ fontFamily: SANS, fontWeight: 300 }}
             >
               {c.community.intro}
@@ -824,7 +824,7 @@ function Community({ lang }: SectionProps) {
 
           <div>
             <p
-              className="mb-4 text-xs tracking-[0.2em] text-accent uppercase"
+              className="mb-3 text-xs tracking-[0.2em] text-accent uppercase"
               style={{ fontFamily: SANS, fontWeight: 500 }}
             >
               {c.community.itemsLead}
@@ -859,7 +859,7 @@ function Community({ lang }: SectionProps) {
           </div>
         </div>
 
-        <div className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3">
           {c.community.ctas.map((cta, i) => {
             const external = /^https?:\/\//.test(cta.href);
             const primary = i === 0;
