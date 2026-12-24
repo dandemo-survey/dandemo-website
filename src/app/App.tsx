@@ -859,7 +859,7 @@ function Community({ lang }: SectionProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+        <div className="mt-10 lg:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
           {c.community.ctas.map((cta, i) => {
             const external = /^https?:\/\//.test(cta.href);
             const primary = i === 0;
