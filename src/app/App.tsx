@@ -793,8 +793,8 @@ function Community({ lang }: SectionProps) {
   return (
     <section id="community" className="py-24 lg:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_56%] lg:gap-20 lg:items-start">
-          <div>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_56%] lg:gap-20 lg:items-stretch">
+          <div className="flex flex-col">
             <p
               className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
               style={{ fontFamily: SANS, fontWeight: 500 }}
@@ -809,40 +809,54 @@ function Community({ lang }: SectionProps) {
               <em>{c.community.titleEm}</em>
             </h2>
             <p
-              className="mt-8 max-w-sm text-xl lg:text-2xl italic text-primary/80 leading-snug"
+              className="mt-7 max-w-md text-[18px] lg:text-[19px] leading-relaxed text-foreground/70"
+              style={{ fontFamily: SANS, fontWeight: 300 }}
+            >
+              {c.community.intro}
+            </p>
+            <p
+              className="mt-10 lg:mt-auto lg:pt-12 max-w-sm text-xl lg:text-2xl italic text-primary/80 leading-snug"
               style={{ fontFamily: SERIF, fontWeight: 400 }}
             >
               {c.community.closing}
             </p>
           </div>
 
-          <ul className="border-t border-border">
-            {c.community.items.map((item, i) => (
-              <li key={item.title} className="flex gap-5 sm:gap-8 border-b border-border py-6">
-                <span
-                  aria-hidden="true"
-                  className="w-7 shrink-0 pt-1.5 text-xs tracking-[0.2em] text-accent"
-                  style={{ fontFamily: SANS, fontWeight: 500 }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <h3
-                    className="text-xl lg:text-2xl text-primary leading-snug"
-                    style={{ fontFamily: SERIF, fontWeight: 400 }}
+          <div>
+            <p
+              className="mb-4 text-xs tracking-[0.2em] text-accent uppercase"
+              style={{ fontFamily: SANS, fontWeight: 500 }}
+            >
+              {c.community.itemsLead}
+            </p>
+            <ul className="border-t border-border">
+              {c.community.items.map((item, i) => (
+                <li key={item.title} className="flex gap-5 sm:gap-8 border-b border-border py-6">
+                  <span
+                    aria-hidden="true"
+                    className="w-7 shrink-0 pt-1.5 text-xs tracking-[0.2em] text-accent"
+                    style={{ fontFamily: SANS, fontWeight: 500 }}
                   >
-                    {item.title}
-                  </h3>
-                  <p
-                    className="mt-1.5 text-[16px] leading-relaxed text-foreground/70"
-                    style={{ fontFamily: SANS, fontWeight: 300 }}
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3
+                      className="text-xl lg:text-2xl text-primary leading-snug"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p
+                      className="mt-1.5 text-[16px] leading-relaxed text-foreground/70"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:flex-wrap gap-3">

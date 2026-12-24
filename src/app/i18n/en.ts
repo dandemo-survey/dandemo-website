@@ -247,8 +247,11 @@ export const en = {
   },
   community: {
     eyebrow: "Grow With Us",
-    titleLine: "Explore opportunities to",
-    titleEm: "grow with us",
+    titleLine: "Your Journey.",
+    titleEm: "Your Possibilities.",
+    intro:
+      "Every woman arrives with a different story. Whether you are finding your footing in Korea, navigating life transitions or preparing for your next career chapter, DandeMo is here to support your growth.",
+    itemsLead: "Explore opportunities to grow with us:",
     items: [
       { title: "Nuri Circle", description: "Community gatherings and meaningful conversations" },
       { title: "Workshops", description: "Practical learning and personal development" },

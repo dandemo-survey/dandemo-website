@@ -244,8 +244,11 @@ export const ko: Content = {
   },
   community: {
     eyebrow: "함께 성장하기",
-    titleLine: "함께 성장할 기회를",
-    titleEm: "살펴보시기 바랍니다",
+    titleLine: "나만의 여정.",
+    titleEm: "열려 있는 가능성.",
+    intro:
+      "모든 여성은 저마다 다른 이야기를 품고 이곳에 도착합니다. 한국에서의 기반을 다지고 계시든, 삶의 전환점을 지나고 계시든, 다음 커리어 단계를 준비하고 계시든, DandeMo는 여러분의 성장을 함께 응원합니다.",
+    itemsLead: "함께 성장할 기회를 살펴보시기 바랍니다.",
     items: [
       { title: "Nuri Circle", description: "커뮤니티 모임과 의미 있는 대화" },
       { title: "워크숍", description: "실질적인 배움과 자기 계발" },
