@@ -824,7 +824,7 @@ function Community({ lang }: SectionProps) {
 
           <div>
             <p
-              className="mb-3 text-xs tracking-[0.2em] text-accent uppercase"
+              className="mb-3 text-[0.7rem] tracking-[0.1em] sm:text-xs sm:tracking-[0.2em] text-accent uppercase"
               style={{ fontFamily: SANS, fontWeight: 500 }}
             >
               {c.community.itemsLead}
