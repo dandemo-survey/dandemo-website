@@ -9,6 +9,7 @@ import linaLamHeadshot from "@/imports/lina-lam-headshot.jpg";
 import cathyWeiHeadshot from "@/imports/cathy-wei-headshot.jpg";
 import avelineTehHeadshot from "@/imports/aveline-teh-headshot.jpg";
 import { content, format, LANG_META } from "@/app/i18n";
+import { koAssessmentScopeNote } from "@/app/i18n/ko";
 import type { Content, Lang } from "@/app/i18n";
 
 // Typography: CSS variables fall back from Playfair/Jost to Noto Serif/Sans KR for Hangul.
@@ -161,9 +162,18 @@ function Hero({ lang }: SectionProps) {
           className="text-5xl lg:text-6xl xl:text-7xl text-primary leading-[1.08] mb-6"
           style={{ fontFamily: SERIF, fontWeight: 400 }}
         >
-          {c.hero.titleLines[0]}<br />
-          {c.hero.titleLines[1]}<br />
-          <em>{c.hero.titleEm}</em>
+          {c.hero.titleLines.map((line, i) => (
+            <Fragment key={i}>
+              {i > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
+          {c.hero.titleEm && (
+            <>
+              <br />
+              <em>{c.hero.titleEm}</em>
+            </>
+          )}
         </h1>
 
         <p
@@ -203,7 +213,8 @@ function Hero({ lang }: SectionProps) {
           ))}
         </div>
         <p className="mt-4 text-[14px] leading-snug text-primary" style={{ fontFamily: SERIF, fontWeight: 500 }}>
-          {c.hero.foundedPrefix}English · <span lang="ko">한국어</span> · <span lang="zh">中文</span> · <span lang="vi">Tiếng Việt</span>.
+          {c.hero.foundedPrefix}English · <span lang="ko">한국어</span> · <span lang="zh">中文</span> · <span lang="vi">Tiếng Việt</span>
+          {lang === "ko" ? null : "."}
         </p>
       </div>
 
@@ -1337,6 +1348,15 @@ function Resources({ lang }: SectionProps) {
               </div>
             </div>
 
+            {lang === "ko" && (
+              <p
+                className="mt-6 text-sm leading-relaxed text-muted-foreground"
+                style={{ fontFamily: SANS, fontWeight: 300 }}
+              >
+                {koAssessmentScopeNote}
+              </p>
+            )}
+
             {/* Submit / Results */}
             <div className="mt-10">
               {!submitted ? (
@@ -1417,7 +1437,9 @@ function Resources({ lang }: SectionProps) {
                 </div>
               )}
               <p className="mt-4 text-sm font-normal leading-relaxed text-foreground/80" style={{ fontFamily: SANS }}>
-                {c.resources.availableLead}<span lang="ko">한국어</span>{c.resources.availableMid}<span lang="zh">中文</span>{c.resources.availableTail}{" "}
+                {c.resources.availableLead}<span lang="ko">한국어</span>{c.resources.availableMid}
+                {lang === "ko" ? <span lang="ko">중국어</span> : <span lang="zh">中文</span>}
+                {c.resources.availableTail}{" "}
                 <a
                   href="https://tools.dandemo.page/"
                   className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
