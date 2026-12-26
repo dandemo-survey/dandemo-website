@@ -282,7 +282,7 @@ export const en = {
       { num: "SDG 17", label: "Partnerships for the Goals", color: "#19486A" },
     ],
     impactNote:
-      "Every service DandeMo delivers contributes to at least one of these goals. We track our impact through annual reporting and client outcome data, making our social contribution visible and verifiable for partners, funders, and the women we serve.",
+      "Every service DandeMo delivers contributes to at least one of these goals. We will track our impact through client outcomes and annual reporting, so partners, funders and the women we serve can see our contribution.",
   },
   corporate: {
     eyebrow: "For Organizations",
