@@ -269,9 +269,9 @@ export const en = {
   mission: {
     eyebrow: "Our Mission",
     titleLine: "Purpose-driven.",
-    titleEm: "Impact-measured.",
+    titleEm: "Impact-focused.",
     body:
-      "DandeMo transforms resilience into opportunity. We bring together integration support, emotional wellbeing, and career empowerment into one pathway for multicultural and migrant women in South Korea. We also help organizations build genuinely inclusive workplaces, with every partnership aligned to the UN Sustainable Development Goals and measured for real impact.",
+      "DandeMo transforms resilience into opportunity. We bring together integration support, emotional wellbeing, and career empowerment into one pathway for multicultural and migrant women in South Korea. We also help organizations build genuinely inclusive workplaces, with partnerships aligned to the UN Sustainable Development Goals and designed with clear, measurable outcomes.",
     sdgs: [
       { num: "SDG 3", label: "Good Health & Well-Being", color: "#4C9F38" },
       { num: "SDG 4", label: "Quality Education", color: "#C5192D" },
@@ -282,7 +282,7 @@ export const en = {
       { num: "SDG 17", label: "Partnerships for the Goals", color: "#19486A" },
     ],
     impactNote:
-      "Every service DandeMo delivers contributes to at least one of these goals. We will track our impact through client outcomes and annual reporting, so partners, funders and the women we serve can see our contribution.",
+      "Each DandeMo service is designed to contribute to at least one of these goals. As our work grows, we will track client outcomes and share our progress annually with partners, funders and the women we serve.",
   },
   corporate: {
     eyebrow: "For Organizations",
