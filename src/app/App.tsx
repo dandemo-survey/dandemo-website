@@ -1,7 +1,7 @@
 import image_ChatGPT_Image_Jul_22__2026__03_15_14_PM_1 from '@/imports/ChatGPT_Image_Jul_22__2026__03_15_14_PM-1.png'
 import image_ChatGPT_Image_Jul_22__2026__03_15_14_PM from '@/imports/ChatGPT_Image_Jul_22__2026__03_15_14_PM.png'
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowRight, ChevronDown, ChevronUp, Check, Users, Sprout, User, TrendingUp, Linkedin, Building2, Landmark, HeartHandshake, Briefcase } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown, ChevronUp, Check, Users, Sprout, User, TrendingUp, Linkedin, Building2, Landmark, HeartHandshake, Briefcase, ExternalLink } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import heroImage from "@/imports/home-cover.webp";
 import dandemoLogo from "@/imports/DandeMo_logo_web_transparent_clean.png";
@@ -635,7 +635,7 @@ function Programs({ lang }: SectionProps) {
   return (
     <section id="programs" className="py-24 lg:py-32 bg-card">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="mb-16 text-center">
+        <div className="text-center">
           <p
             className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
             style={{ fontFamily: SANS, fontWeight: 500 }}
@@ -646,6 +646,12 @@ function Programs({ lang }: SectionProps) {
           >
             {c.programs.heading}
           </h2>
+          <p
+            className="mx-auto max-w-3xl mt-4 mb-12 text-foreground/70 leading-relaxed text-[18px]"
+            style={{ fontFamily: SANS, fontWeight: 300 }}
+          >
+            {c.programs.intro}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -1625,9 +1631,9 @@ function Resources({ lang }: SectionProps) {
   const [activeModule, setActiveModule] = useState<number | null>(null);
 
   // Resources tab
-  const [activeTab, setActiveTab] = useState<"assessment" | "certificate" | "links">("assessment");
+  const [activeTab, setActiveTab] = useState<"newsletter" | "assessment" | "certificate" | "links">("newsletter");
 
-  const tabKeys = (SHOW_CERTIFICATE ? ["assessment", "certificate", "links"] : ["assessment", "links"]) as readonly ("assessment" | "certificate" | "links")[];
+  const tabKeys = (SHOW_CERTIFICATE ? ["newsletter", "assessment", "certificate", "links"] : ["newsletter", "assessment", "links"]) as readonly ("newsletter" | "assessment" | "certificate" | "links")[];
 
   return (
     <section id="resources" className="py-24 lg:py-32 bg-background">
@@ -1669,6 +1675,46 @@ function Resources({ lang }: SectionProps) {
               </button>
           ))}
         </div>
+
+        {/* ── Newsletter ── */}
+        {activeTab === "newsletter" && (
+          <div className="rounded-lg bg-primary text-primary-foreground p-8 lg:p-12">
+            <p
+              className="text-xs tracking-[0.25em] uppercase text-primary-foreground/75 mb-4"
+              style={{ fontFamily: SANS, fontWeight: 500 }}
+            >
+              {c.resources.newsletter.eyebrow}
+            </p>
+            <h3
+              className="text-3xl lg:text-4xl font-semibold mb-4"
+              style={{ fontFamily: SANS, fontWeight: 600 }}
+            >
+              {c.resources.newsletter.title}
+            </h3>
+            <p
+              className="italic text-lg text-primary-foreground/90 mb-5"
+              style={{ fontFamily: SERIF }}
+            >
+              {c.resources.newsletter.subtitle}
+            </p>
+            <p
+              className="text-primary-foreground/85 leading-relaxed max-w-3xl mb-8"
+              style={{ fontFamily: SANS, fontWeight: 300 }}
+            >
+              {c.resources.newsletter.body}
+            </p>
+            <a
+              href={c.resources.newsletter.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded bg-background text-primary font-medium py-3.5 px-6 hover:bg-card transition-colors"
+              style={{ fontFamily: SANS, fontWeight: 500 }}
+            >
+              {c.resources.newsletter.cta}
+              <ExternalLink size={16} aria-hidden="true" />
+            </a>
+          </div>
+        )}
 
         {/* ── Assessments ── */}
         {activeTab === "assessment" && (

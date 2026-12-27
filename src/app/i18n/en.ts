@@ -20,9 +20,9 @@ export const en = {
   hero: {
     titleLines: ["Transforming", "Resilience"],
     titleEm: "into Opportunity.",
-    lede1: "Resilience is where every journey begins.",
+    lede1: "Empowering multicultural women. Building inclusive workplaces and communities.",
     lede2:
-      "DandeMo is a mission-driven consultancy advancing multicultural inclusion through integrated people development and organizational partnerships. We empower multicultural women to thrive in life and work, while helping organizations and institutions create sustainable opportunities for inclusion, wellbeing and career growth.",
+      "Every woman carries a world of experience, resilience and potential. Together, we create opportunities for that potential to thrive.",
     ctaPrimary: "Partner With Us",
     ctaSecondary: "Explore Support for Women",
     highlights: [
@@ -51,29 +51,29 @@ export const en = {
     titleLine: "Three pillars.",
     titleEm: "One integrated approach.",
     intro:
-      "Every woman arrives with a different story, and no two paths look the same. DandeMo brings three pillars together in one integrated approach: Integration, Mental Wellbeing, and Career Empowerment, so no part of her journey is addressed in isolation. And for organizations ready to do the same internal work, we help build the conditions where that growth can take hold.",
+      "Every woman arrives with a different story, and no two paths look the same. DandeMo brings together Integration, Mental Wellbeing and Career Empowerment to support sustainable personal and professional growth. Through partnerships with organizations and institutions, we extend this integrated approach to build more inclusive workplaces and communities.",
     items: [
       {
         label: "Integration",
-        tagline: "Find your footing in a new home",
+        tagline: "Building belonging across cultures",
         body:
-          "Navigating life in South Korea as a multicultural woman means adapting to language, culture, systems, and identity, often all at once. Our integration support helps you build roots without losing yourself.",
+          "We support multicultural women in navigating cultural, social and workplace environments with greater confidence, while helping organizations and communities create conditions for meaningful participation and belonging.",
         detail:
           "Cultural navigation · Language confidence · Community building · Identity anchoring",
       },
       {
         label: "Mental Wellbeing",
-        tagline: "Tend your inner life",
+        tagline: "Strengthening wellbeing and resilience",
         body:
-          "The emotional labor of living between worlds is real. We provide evidence-informed support for isolation, burnout, identity conflict, and the quiet grief of displacement, in a safe and non-judgmental space.",
+          "We provide culturally responsive support to strengthen emotional wellbeing, resilience and psychological safety, helping individuals thrive while supporting healthier workplaces and communities.",
         detail:
           "Isolation support · Cross-cultural stress · Mindset coaching · Resilience building",
       },
       {
         label: "Career Empowerment",
-        tagline: "Build a career that travels with you",
+        tagline: "Turning potential into opportunity",
         body:
-          "Your ambition does not stop at borders. We help multicultural women translate their global experience into Korean professional contexts and beyond, with confidence and strategic clarity.",
+          "We help multicultural women recognize their strengths, navigate career pathways and achieve meaningful professional growth, while enabling organizations and institutions to develop multicultural talent and advance economic participation.",
         detail:
           "Career pivots · Leadership coaching · Workplace navigation · Negotiation skills",
       },
@@ -143,8 +143,10 @@ export const en = {
     ],
   },
   programs: {
-    eyebrow: "For Her",
+    eyebrow: "For Women",
     heading: "Where would you like to begin?",
+    intro:
+      "DandeMo is a mission-driven consultancy advancing multicultural inclusion through integrated people development and organizational partnerships. We empower multicultural women to thrive in life and work, while helping organizations and institutions create sustainable opportunities for inclusion, wellbeing and career growth.",
     items: [
       {
         name: "Compass",
@@ -426,14 +428,23 @@ export const en = {
   },
   resources: {
     eyebrow: "INSIGHTS",
-    titleLine: "Tools for your journey,",
-    titleEm: "thoughtfully curated",
+    titleLine: "From insight",
+    titleEm: "to impact.",
     intro:
-      "Assessments, learning modules, and trusted external links, curated specifically for multicultural and migrant women building their lives in South Korea.",
+      "Explore fresh perspectives, practical knowledge and curated resources on multicultural inclusion, wellbeing and career development — supporting individuals, organizations and institutions in creating meaningful change.",
     tabs: {
+      newsletter: "Inclusion in Motion",
       assessment: "Assessments",
       certificate: "Career Certificate",
-      links: "External Resources",
+      links: "Resources",
+    },
+    newsletter: {
+      eyebrow: "OUR MONTHLY NEWSLETTER",
+      title: "Inclusion in Motion",
+      subtitle: "Perspectives on people, workplaces and a more inclusive Korea.",
+      body: "Exploring emerging trends, practical challenges and opportunities in multicultural inclusion, workforce development and sustainable social impact.",
+      cta: "Subscribe on LinkedIn",
+      href: "https://www.linkedin.com/newsletters/inclusion-in-motion-7541677336216162304",
     },
     assessment1Label: "Assessment 1",
     resilienceTitle: "Resilience Assessment",
