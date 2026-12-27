@@ -180,7 +180,7 @@ function NavBar({ lang, activeTrack, onOpenTrack, onGoToGateway }: NavBarProps) 
                             }`}
                             style={{ fontFamily: SANS, fontWeight: isActive ? 500 : 400 }}
                           >
-                            <span>{item.title}</span>
+                            <span className="whitespace-nowrap">{item.title}</span>
                             {isActive ? (
                               <ChevronUp size={14} aria-hidden="true" className="shrink-0 text-accent" />
                             ) : (
