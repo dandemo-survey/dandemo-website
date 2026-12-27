@@ -20,9 +20,9 @@ export const en = {
   hero: {
     titleLines: ["Transforming", "Resilience"],
     titleEm: "into Opportunity.",
-    lede1: "Empowering multicultural women. Building inclusive workplaces and communities.",
+    lede1: "Resilience is where every journey begins.",
     lede2:
-      "Every woman carries a world of experience, resilience and potential. Together, we create opportunities for that potential to thrive.",
+      "DandeMo is a mission-driven consultancy advancing multicultural inclusion through integrated people development and organizational partnerships. We empower multicultural women to thrive in life and work, while helping organizations and institutions create sustainable opportunities for inclusion, wellbeing and career growth.",
     ctaPrimary: "Partner With Us",
     ctaSecondary: "Explore Support for Women",
     highlights: [
@@ -42,9 +42,9 @@ export const en = {
     foundedPrefix: "Founded in Seoul · ",
     imageAlt: "Four women with their arms around each other by the water at sunset",
     quote:
-      "\"You brought your whole world with you when you came here. We help you build a new one, without losing the one you carried.\"",
+      "\"Every woman carries a world of experience, resilience and potential. Together, we create opportunities for that potential to thrive.\"",
     quoteSub:
-      "- Coaching, counseling and career support for multicultural and migrant women in one integrated path. -",
+      "- Empowering multicultural women. Building inclusive workplaces and communities. -",
   },
   services: {
     eyebrow: "Our Approach",
@@ -145,8 +145,10 @@ export const en = {
   programs: {
     eyebrow: "For Women",
     heading: "Where would you like to begin?",
-    intro:
-      "DandeMo is a mission-driven consultancy advancing multicultural inclusion through integrated people development and organizational partnerships. We empower multicultural women to thrive in life and work, while helping organizations and institutions create sustainable opportunities for inclusion, wellbeing and career growth.",
+    introQuote:
+      "\"You brought your whole world with you when you came here. We help you build a new one, without losing the one you carried.\"",
+    introSub:
+      "Coaching, counseling and career support for multicultural and migrant women in one integrated path.",
     items: [
       {
         name: "Compass",

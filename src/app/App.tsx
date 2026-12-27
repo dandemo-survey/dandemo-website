@@ -647,10 +647,16 @@ function Programs({ lang }: SectionProps) {
             {c.programs.heading}
           </h2>
           <p
-            className="mx-auto max-w-3xl mt-4 mb-12 text-foreground/70 leading-relaxed text-[18px]"
-            style={{ fontFamily: SANS, fontWeight: 300 }}
+            className="mx-auto max-w-3xl mt-5 text-[19px] lg:text-[21px] text-primary/90 leading-relaxed italic"
+            style={{ fontFamily: SERIF }}
           >
-            {c.programs.intro}
+            {c.programs.introQuote}
+          </p>
+          <p
+            className="mx-auto max-w-2xl mt-3 mb-12 text-sm text-foreground/65"
+            style={{ fontFamily: SANS, fontWeight: 400 }}
+          >
+            {c.programs.introSub}
           </p>
         </div>
 
