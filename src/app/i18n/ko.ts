@@ -369,7 +369,8 @@ export const ko: Content = {
     },
     partnerships: {
       eyebrow: "기관 파트너십",
-      heading: "개인의 힘을 키워, 더 단단한 지역사회로.",
+      heading: "개인의 힘을 키워, 더",
+      headingEm: "단단한 지역사회로.",
       intro:
         "공공기관, 대학, 비영리단체, 지역사회 단체와 협력해 다문화 여성을 위한 지속 가능하고 성과가 분명한 프로그램을 설계합니다.",
       challengesHeading: "더 큰 변화가 필요한 영역",
@@ -393,7 +394,7 @@ export const ko: Content = {
         {
           num: "02",
           title: "마음 건강 및 회복탄력성",
-          body: "정서 돌봄 워크숍, 문화적 맥락을 반영한 심리·사회적 지원, 회복탄력성 강화 프로그램",
+          body: "마음건강 워크숍, 문화적 배경을 고려한 심리사회적 지원, 회복탄력성 강화 프로그램",
         },
         {
           num: "03",
@@ -425,8 +426,8 @@ export const ko: Content = {
     intro:
       "다문화 포용, 마음 건강, 경력 개발에 관한 새로운 시선과 실용적인 지식, 엄선된 자료를 만나 보세요. 개인과 기업·기관이 의미 있는 변화를 만들 수 있도록 돕습니다.",
     tabs: {
-      newsletter: "Inclusion in Motion",
-      assessment: "자가 점검",
+      newsletter: "뉴스레터",
+      assessment: "자가 진단 도구",
       certificate: "경력 개발 과정",
       links: "외부 자료",
     },
@@ -438,10 +439,11 @@ export const ko: Content = {
       cta: "LinkedIn에서 구독하기",
       href: "https://www.linkedin.com/newsletters/inclusion-in-motion-7541677336216162304",
     },
-    assessment1Label: "자가 점검 1",
-    resilienceTitle: "회복탄력성 자가 점검",
-    assessment2Label: "자가 점검 2",
-    adaptabilityTitle: "문화 적응력 자가 점검",
+    assessment1Label: "자가 진단 1",
+    resilienceTitle: "회복탄력성",
+    assessment2Label: "자가 진단 2",
+    adaptabilityTitle: "문화 적응력",
+    assessmentScopeNote: "본 자가점검은 자기 이해를 돕기 위한 것이며, 의학적 진단이 아닙니다.",
     rateInstruction:
       "각 문항이 현재 나에게 얼마나 해당하는지 선택해 주세요. 1점: 전혀 그렇지 않다 · 5점: 매우 그렇다",
     resilienceQuestions: [
@@ -475,7 +477,7 @@ export const ko: Content = {
     availableLead: "영어·",
     availableMid: "·",
     availableTail: "로 이용할 수 있습니다.",
-    toolsLink: "다국어 자가 점검 도구 바로가기",
+    toolsLink: "다국어 자가 진단 도구 바로가기",
     certHeading: "다문화 여성 경력 개발 과정",
     certIntro:
       "한국에서 경력을 쌓거나 다시 시작하려는 다문화 여성을 위한 4개 교육 모듈의 체계적인 과정입니다. 모든 모듈을 이수하면 DandeMo 명의의 디지털 수료증을 받을 수 있습니다.",
@@ -645,8 +647,8 @@ export const ko: Content = {
   },
   contact: {
     eyebrow: "문의하기",
-    titleLine: "편하게 이야기",
-    titleEm: "나눠 보세요.",
+    titleLine: "함께",
+    titleEm: "이야기를 시작해요",
     paragraphs: [
       "새로운 시작은 대화에서부터입니다.",
       "개인의 성장과 경력 개발, 직원의 마음 건강, 기업·기관 협력에 대해 궁금한 점이 있으시면 편하게 문의해 주세요.",
@@ -820,8 +822,3 @@ export const ko: Content = {
     },
   },
 };
-
-// Korean review workbook row #67 (Must fix): scope note for the self-check tools.
-// Shown only on the Korean page (EN copy is unchanged until Lina confirms).
-export const koAssessmentScopeNote =
-  "이 도구는 자기 이해를 돕기 위한 참고용 자가 점검이며, 전문적인 심리검사나 의학적 진단을 대신하지 않습니다.";

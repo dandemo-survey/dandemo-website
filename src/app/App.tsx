@@ -9,7 +9,6 @@ import linaLamHeadshot from "@/imports/lina-lam-headshot.jpg";
 import cathyWeiHeadshot from "@/imports/cathy-wei-headshot.jpg";
 import avelineTehHeadshot from "@/imports/aveline-teh-headshot.jpg";
 import { content, format, LANG_META } from "@/app/i18n";
-import { koAssessmentScopeNote } from "@/app/i18n/ko";
 import type { Content, Lang } from "@/app/i18n";
 
 // Typography: CSS variables fall back from Playfair/Jost to Noto Serif/Sans KR for Hangul.
@@ -1451,6 +1450,10 @@ function Corporate({ lang, activeTrack, onOpenTrack, onCloseTrack }: CorporatePr
                   style={{ fontFamily: SERIF, fontWeight: 400 }}
                 >
                   {p.heading}
+                  {lang === "ko" ? <br /> : " "}
+                  <em style={lang === "ko" ? { fontStyle: "normal", fontWeight: 700 } : undefined}>
+                    {p.headingEm}
+                  </em>
                 </h2>
                 <div>
                   <p
@@ -1836,14 +1839,12 @@ function Resources({ lang }: SectionProps) {
               </div>
             </div>
 
-            {lang === "ko" && (
-              <p
-                className="mt-6 text-sm leading-relaxed text-muted-foreground"
-                style={{ fontFamily: SANS, fontWeight: 300 }}
-              >
-                {koAssessmentScopeNote}
-              </p>
-            )}
+            <p
+              className="mt-6 text-sm leading-relaxed text-muted-foreground"
+              style={{ fontFamily: SANS, fontWeight: 300 }}
+            >
+              {c.resources.assessmentScopeNote}
+            </p>
 
             {/* Submit / Results */}
             <div className="mt-10">

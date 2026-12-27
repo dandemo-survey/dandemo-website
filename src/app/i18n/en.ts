@@ -374,7 +374,8 @@ export const en = {
     },
     partnerships: {
       eyebrow: "INSTITUTIONAL PARTNERSHIPS",
-      heading: "Empowering individuals. Strengthening communities.",
+      heading: "Empowering individuals.",
+      headingEm: "Strengthening communities.",
       intro:
         "Partnering with government agencies, universities, nonprofits and community organizations to co-create measurable programs for multicultural women.",
       challengesHeading: "Where greater impact is needed.",
@@ -435,8 +436,8 @@ export const en = {
     intro:
       "Explore fresh perspectives, practical knowledge and curated resources on multicultural inclusion, wellbeing and career development — supporting individuals, organizations and institutions in creating meaningful change.",
     tabs: {
-      newsletter: "Inclusion in Motion",
-      assessment: "Assessments",
+      newsletter: "Newsletter",
+      assessment: "Self-check tools",
       certificate: "Career Certificate",
       links: "Resources",
     },
@@ -448,10 +449,12 @@ export const en = {
       cta: "Subscribe on LinkedIn",
       href: "https://www.linkedin.com/newsletters/inclusion-in-motion-7541677336216162304",
     },
-    assessment1Label: "Assessment 1",
-    resilienceTitle: "Resilience Assessment",
-    assessment2Label: "Assessment 2",
+    assessment1Label: "Self-check 1",
+    resilienceTitle: "Resilience",
+    assessment2Label: "Self-check 2",
     adaptabilityTitle: "Cultural Adaptability",
+    assessmentScopeNote:
+      "These self-check tools are for personal reflection and are not a clinical diagnosis.",
     rateInstruction:
       "Rate how true each statement is for you right now. 1 = Not at all true · 5 = Completely true",
     resilienceQuestions: [
