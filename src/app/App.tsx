@@ -1707,7 +1707,7 @@ function Resources({ lang }: SectionProps) {
               href={c.resources.newsletter.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 rounded bg-background text-primary font-medium py-3.5 px-6 hover:bg-card transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 rounded bg-background text-primary font-medium py-3.5 px-4 sm:px-6 whitespace-nowrap hover:bg-card transition-colors"
               style={{ fontFamily: SANS, fontWeight: 500 }}
             >
               {c.resources.newsletter.cta}
