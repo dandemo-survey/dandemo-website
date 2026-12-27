@@ -348,6 +348,81 @@ export const en = {
     ctaLead:
       "Ready to partner with DandeMo? Explore what your organization needs and a pilot program.",
     ctaLink: "Talk to our team",
+    gateway: {
+      eyebrow: "FOR ORGANIZATIONS",
+      title: "Together, we turn inclusion into opportunity.",
+      intro:
+        "DandeMo partners with businesses, government institutions and community organizations to create sustainable opportunities for multicultural talent and build more inclusive workplaces and communities.",
+      corporate: {
+        title: "Corporate Solutions",
+        body:
+          "Develop diverse talent, strengthen cross-cultural capability and build workplaces where people belong.",
+        cta: "Explore Corporate Solutions",
+      },
+      partnerships: {
+        title: "Institutional Partnerships",
+        body:
+          "Co-create programs that empower multicultural women and advance social inclusion, wellbeing and economic participation.",
+        cta: "Explore Partnership Opportunities",
+      },
+      viewingCorporate: "Viewing Corporate Solutions",
+      viewingPartnerships: "Viewing Partnership Opportunities",
+    },
+    partnerships: {
+      eyebrow: "INSTITUTIONAL PARTNERSHIPS",
+      heading: "Empowering individuals. Strengthening communities.",
+      intro:
+        "Partnering with government agencies, universities, nonprofits and community organizations to co-create measurable programs for multicultural women.",
+      challengesHeading: "Where greater impact is needed.",
+      challengesLead:
+        "Building an inclusive society requires addressing the barriers that limit meaningful participation and personal growth.",
+      challengesItems: [
+        "Multicultural women face barriers to social integration and meaningful participation.",
+        "Emotional wellbeing needs often remain unseen or underserved.",
+        "Career potential is often overlooked, with limited pathways to meaningful employment.",
+        "Creating sustainable programs with measurable social impact remains a challenge.",
+      ],
+      connectedHeading: "Lasting impact begins with collective action.",
+      connectedLine:
+        "DandeMo partners with institutions to turn inclusion commitments into sustainable social impact.",
+      focusCards: [
+        {
+          num: "01",
+          title: "Social Integration & Community Development",
+          body:
+            "Cultural adaptation, community connection, intercultural understanding and social participation.",
+        },
+        {
+          num: "02",
+          title: "Mental Wellbeing & Resilience",
+          body:
+            "Emotional wellbeing workshops, culturally responsive psychosocial support and resilience-building programs.",
+        },
+        {
+          num: "03",
+          title: "Career Empowerment & Economic Participation",
+          body:
+            "Career readiness, return-to-work programs, personalized coaching and professional development.",
+        },
+        {
+          num: "04",
+          title: "Research & Social Impact Advisory",
+          body:
+            "Community needs assessments, program design, outcome evaluation and SDG-aligned impact measurement.",
+        },
+      ],
+      outcomesHeading: "Create impact that lasts.",
+      outcomesLine1: "From individual empowerment to meaningful societal change.",
+      outcomesPara1:
+        "DandeMo helps institutions design and evaluate programs that strengthen social integration, mental wellbeing and economic participation among multicultural women, translating inclusion initiatives into measurable community outcomes and SDG-aligned impact.",
+      outcomesLine2: "Collaborative partnerships, designed around shared goals.",
+      outcomesPara2:
+        "From pilot workshops and community-based initiatives to funded programs and long-term partnerships, DandeMo works alongside institutions to co-design, deliver and evaluate solutions that address community needs and institutional objectives.",
+      outcomesTags:
+        "Needs assessment · Program development · Collaborative delivery · Impact evaluation · SDG alignment",
+      ctaLead: "Interested in co-creating a program or pilot initiative?",
+      ctaLink: "Explore partnership opportunities",
+    },
   },
   resources: {
     eyebrow: "INSIGHTS",

@@ -1,7 +1,7 @@
 import image_ChatGPT_Image_Jul_22__2026__03_15_14_PM_1 from '@/imports/ChatGPT_Image_Jul_22__2026__03_15_14_PM-1.png'
 import image_ChatGPT_Image_Jul_22__2026__03_15_14_PM from '@/imports/ChatGPT_Image_Jul_22__2026__03_15_14_PM.png'
-import { Fragment, useState } from "react";
-import { Menu, X, ArrowRight, ChevronDown, Check, Users, Sprout, User, TrendingUp, Linkedin } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Menu, X, ArrowRight, ChevronDown, ChevronUp, Check, Users, Sprout, User, TrendingUp, Linkedin, Building2, Landmark, HeartHandshake, Briefcase } from "lucide-react";
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import heroImage from "@/imports/home-cover.webp";
 import dandemoLogo from "@/imports/DandeMo_logo_web_transparent_clean.png";
@@ -82,9 +82,37 @@ function LanguageSwitch({ lang, className = "" }: { lang: Lang; className?: stri
   );
 }
 
-function NavBar({ lang }: SectionProps) {
+type NavBarProps = SectionProps & {
+  activeTrack: OrgTrack | null;
+  onOpenTrack: (track: OrgTrack) => void;
+  onGoToGateway: () => void;
+};
+
+function NavBar({ lang, activeTrack, onOpenTrack, onGoToGateway }: NavBarProps) {
   const c = content[lang];
   const [open, setOpen] = useState(false);
+  const [orgMenuOpen, setOrgMenuOpen] = useState(false);
+  const orgMenuRef = useRef<HTMLDivElement>(null);
+  const orgTracks: OrgTrack[] = ["corporate", "partnerships"];
+
+  useEffect(() => {
+    if (!orgMenuOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOrgMenuOpen(false);
+    };
+    const handlePointer = (e: MouseEvent) => {
+      if (orgMenuRef.current && !orgMenuRef.current.contains(e.target as Node)) {
+        setOrgMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    document.addEventListener("mousedown", handlePointer);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("mousedown", handlePointer);
+    };
+  }, [orgMenuOpen]);
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-28 flex items-center justify-between gap-4">
@@ -98,16 +126,84 @@ function NavBar({ lang }: SectionProps) {
         </a>
 
         <div className="hidden xl:flex items-center gap-6">
-          {c.nav.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm tracking-wide text-foreground/70 hover:text-accent transition-colors duration-200 whitespace-nowrap"
-              style={{ fontFamily: SANS, fontWeight: 400 }}
-            >
-              {link.label}
-            </a>
-          ))}
+          {c.nav.links.map((link) =>
+            link.href === "#corporate" ? (
+              <div
+                key={link.href}
+                ref={orgMenuRef}
+                className="relative"
+                onMouseEnter={() => setOrgMenuOpen(true)}
+                onMouseLeave={() => setOrgMenuOpen(false)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOrgMenuOpen(false);
+                }}
+              >
+                <a
+                  href="#corporate"
+                  aria-haspopup="true"
+                  aria-expanded={orgMenuOpen}
+                  aria-controls="org-nav-menu"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOrgMenuOpen(true);
+                    onGoToGateway();
+                  }}
+                  className="inline-flex items-center gap-1 py-2 text-sm tracking-wide text-foreground/70 hover:text-accent transition-colors duration-200 whitespace-nowrap"
+                  style={{ fontFamily: SANS, fontWeight: 400 }}
+                >
+                  {link.label}
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-200 ${orgMenuOpen ? "rotate-180" : ""}`}
+                  />
+                </a>
+                {orgMenuOpen && (
+                  <div className="absolute left-0 top-full z-50 pt-1">
+                    <div
+                      id="org-nav-menu"
+                      className="min-w-[240px] bg-background border border-border shadow-sm py-2"
+                    >
+                      {orgTracks.map((track) => {
+                        const item = c.corporate.gateway[track];
+                        const isActive = activeTrack === track;
+                        return (
+                          <button
+                            key={track}
+                            type="button"
+                            onClick={() => {
+                              setOrgMenuOpen(false);
+                              onOpenTrack(track);
+                            }}
+                            className={`flex w-full items-center justify-between gap-4 px-5 py-3 text-left text-sm tracking-wide transition-colors ${
+                              isActive ? "text-primary bg-card" : "text-foreground/75 hover:text-accent hover:bg-card"
+                            }`}
+                            style={{ fontFamily: SANS, fontWeight: isActive ? 500 : 400 }}
+                          >
+                            <span>{item.title}</span>
+                            {isActive ? (
+                              <ChevronUp size={14} aria-hidden="true" className="shrink-0 text-accent" />
+                            ) : (
+                              <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-accent/60" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm tracking-wide text-foreground/70 hover:text-accent transition-colors duration-200 whitespace-nowrap"
+                style={{ fontFamily: SANS, fontWeight: 400 }}
+              >
+                {link.label}
+              </a>
+            )
+          )}
           <a
             href="#contact"
             className="ml-4 px-5 py-2 bg-primary text-primary-foreground text-sm tracking-wide hover:bg-accent transition-colors duration-200 whitespace-nowrap"
@@ -133,17 +229,52 @@ function NavBar({ lang }: SectionProps) {
 
       {open && (
         <div className="xl:hidden bg-background px-6 py-6 flex flex-col gap-5">
-          {c.nav.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="text-base text-foreground/80 hover:text-accent transition-colors"
-              style={{ fontFamily: SANS }}
-            >
-              {link.label}
-            </a>
-          ))}
+          {c.nav.links.map((link) =>
+            link.href === "#corporate" ? (
+              <div key={link.href} className="flex flex-col gap-3">
+                <a
+                  href="#corporate"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(false);
+                    onGoToGateway();
+                  }}
+                  className="text-base text-foreground/80 hover:text-accent transition-colors"
+                  style={{ fontFamily: SANS }}
+                >
+                  {link.label}
+                </a>
+                <div className="flex flex-col gap-2 pl-4 text-sm text-foreground/70">
+                  {orgTracks.map((track) => (
+                    <button
+                      key={track}
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        onOpenTrack(track);
+                      }}
+                      className={`text-left transition-colors hover:text-accent ${
+                        activeTrack === track ? "text-primary" : ""
+                      }`}
+                      style={{ fontFamily: SANS, fontWeight: activeTrack === track ? 500 : 400 }}
+                    >
+                      {c.corporate.gateway[track].title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="text-base text-foreground/80 hover:text-accent transition-colors"
+                style={{ fontFamily: SANS }}
+              >
+                {link.label}
+              </a>
+            )
+          )}
           <a
             href="#contact"
             className="mt-2 px-5 py-3 bg-primary text-primary-foreground text-center text-sm tracking-wide"
@@ -971,189 +1102,494 @@ function Mission({ lang }: SectionProps) {
   );
 }
 
-function Corporate({ lang }: SectionProps) {
+type OrgTrack = "corporate" | "partnerships";
+
+type CorporateProps = SectionProps & {
+  activeTrack: OrgTrack | null;
+  onOpenTrack: (track: OrgTrack) => void;
+  onCloseTrack: () => void;
+};
+
+function Corporate({ lang, activeTrack, onOpenTrack, onCloseTrack }: CorporateProps) {
   const c = content[lang];
+  const g = c.corporate.gateway;
+  const p = c.corporate.partnerships;
   const familiarIcons = [<Users size={22} />, <Sprout size={22} />, <User size={22} />, <TrendingUp size={22} />];
+  const challengeIcons = [<Users size={22} />, <HeartHandshake size={22} />, <Briefcase size={22} />, <TrendingUp size={22} />];
+  const gatewayTracks = [
+    { key: "corporate" as const, icon: <Building2 size={22} />, copy: g.corporate, activeLabel: g.viewingCorporate },
+    { key: "partnerships" as const, icon: <Landmark size={22} />, copy: g.partnerships, activeLabel: g.viewingPartnerships },
+  ];
+
+  const handleSelect = (track: OrgTrack) => {
+    if (activeTrack === track) onCloseTrack();
+    else onOpenTrack(track);
+  };
+
+  const closeButton = (
+    <button
+      type="button"
+      onClick={onCloseTrack}
+      className="inline-flex items-center gap-1.5 border border-border px-3 py-1.5 text-[11px] tracking-[0.2em] text-foreground/55 uppercase hover:border-primary/40 hover:text-primary transition-colors"
+      style={{ fontFamily: SANS, fontWeight: 500 }}
+    >
+      {c.common.close}
+      <X size={13} aria-hidden="true" />
+    </button>
+  );
+
   return (
     <section id="corporate" className="py-24 lg:py-32 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_44%] gap-12 lg:gap-24 mb-20 items-end">
-          <div>
-            <p
-              className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
-              style={{ fontFamily: SANS, fontWeight: 500 }}
-            >
-              {c.corporate.eyebrow}
-            </p>
-            <h2
-              className="text-4xl lg:text-5xl text-primary leading-tight"
-              style={{ fontFamily: SERIF, fontWeight: 400 }}
-            >{c.corporate.titleLine}<br /><em>{c.corporate.titleEm}</em></h2>
-          </div>
-          <div>
-            <p
-              className="text-foreground/70 leading-relaxed text-[19px]"
-              style={{ fontFamily: SANS, fontWeight: 300 }}
-            >{c.corporate.intro}</p>
-          </div>
-        </div>
-
-        {/* Does this sound familiar? */}
-        <div className="mb-20 -mx-6 lg:-mx-12 px-6 lg:px-16 py-14 border-t border-b border-border">
-          <div className="flex flex-col lg:flex-row gap-0">
-            <div className="lg:pr-14 lg:border-r border-border flex-shrink-0 lg:w-80 mb-10 lg:mb-0">
-              <div className="w-8 h-0.5 bg-accent mb-5" />
-              <h3
-                className="text-3xl text-primary mb-4"
-                style={{ fontFamily: SERIF, fontWeight: 400 }}
-              >
-                {c.corporate.familiarHeading}
-              </h3>
-              <p
-                className="text-foreground/60 text-[16px] leading-relaxed"
-                style={{ fontFamily: SANS, fontWeight: 300 }}
-              >
-                {c.corporate.familiarLead}
-              </p>
-              <p className="mt-4" />
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:pl-14 flex-1">
-              {c.corporate.familiarItems.map((text, i) => (
-                <div key={i}>
-                  <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center text-primary mb-4">
-                    {familiarIcons[i]}
-                  </div>
-                  <p
-                    className="text-foreground/70 leading-relaxed text-[16px]"
-                    style={{ fontFamily: SANS, fontWeight: 300 }}
+        {/* Two-pathway gateway */}
+        <div>
+          <p
+            className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
+            style={{ fontFamily: SANS, fontWeight: 500 }}
+          >
+            {g.eyebrow}
+          </p>
+          <h2
+            className="text-4xl lg:text-5xl text-primary leading-tight mb-6"
+            style={{ fontFamily: SERIF, fontWeight: 400 }}
+          >
+            {g.title}
+          </h2>
+          <p
+            className="text-foreground/70 leading-relaxed text-[19px] max-w-3xl mb-10"
+            style={{ fontFamily: SANS, fontWeight: 300 }}
+          >
+            {g.intro}
+          </p>
+          <div className="border-t border-border">
+            <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch gap-6 lg:gap-8 pt-8 lg:pt-10">
+              {gatewayTracks.map(({ key, icon, copy, activeLabel }) => {
+                const isActive = activeTrack === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-expanded={isActive}
+                    aria-controls={`org-panel-${key}`}
+                    onClick={() => handleSelect(key)}
+                    className={`group flex h-full w-full flex-col border p-7 lg:p-9 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
+                      isActive
+                        ? "border-primary bg-card shadow-sm"
+                        : "border-border bg-background hover:border-primary/40 hover:bg-card hover:shadow-sm"
+                    }`}
                   >
-                    {text}
-                  </p>
-                </div>
-              ))}
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-full mb-5 transition-colors duration-300 ${
+                        isActive
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                      }`}
+                    >
+                      {icon}
+                    </span>
+                    <h3
+                      className="text-2xl text-primary mb-3"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
+                    >
+                      {copy.title}
+                    </h3>
+                    <p
+                      className="text-foreground/70 leading-relaxed text-[17px] mb-8 flex-grow"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {copy.body}
+                    </p>
+                    <span
+                      className={`inline-flex items-center gap-2 self-start border-b pb-1 text-sm tracking-wide transition-colors ${
+                        isActive
+                          ? "border-primary text-primary"
+                          : "border-primary/30 text-primary group-hover:border-accent group-hover:text-accent"
+                      }`}
+                      style={{ fontFamily: SANS, fontWeight: 500 }}
+                    >
+                      {isActive ? activeLabel : copy.cta}
+                      {isActive ? (
+                        <ChevronUp size={16} aria-hidden="true" />
+                      ) : (
+                        <ArrowRight
+                          size={16}
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        />
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
-          <div className="text-center pt-8 border-t border-border">
-            <p
-              className="text-xl text-primary mb-2 not-italic"
-              style={{ fontFamily: SERIF, fontWeight: 400 }}
-            >
-              {c.corporate.connectedHeading}
-            </p>
-            <p
-              className="italic text-accent text-[17px]"
-              style={{ fontFamily: SERIF }}
-            >
-              {c.corporate.connectedLine}
-            </p>
           </div>
         </div>
 
-        {/* Four offerings */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-border">
-          {c.corporate.offers.map((offer, i) => (
-            <div
-              key={offer.icon}
-              className={`p-10 border-border hover:bg-card transition-colors duration-300 group flex flex-col ${
-                i % 2 === 0 ? "border-r" : ""
-              } ${i < 2 ? "border-b" : ""}`}
-            >
-              <span
-                className="text-xs tracking-[0.25em] text-accent uppercase mb-5 block"
+        {/* Panel A: Corporate Solutions */}
+        {activeTrack === "corporate" && (
+          <div
+            id="org-panel-corporate"
+            className="mt-10 lg:mt-14 border border-border bg-background scroll-mt-32 animate-in fade-in-0 slide-in-from-top-2 duration-300 motion-reduce:animate-none"
+          >
+            <div className="flex items-center justify-between gap-4 px-6 lg:px-12 pt-7 lg:pt-9">
+              <p
+                className="text-xs tracking-[0.3em] text-accent uppercase"
                 style={{ fontFamily: SANS, fontWeight: 500 }}
               >
-                {offer.icon}
-              </span>
-              <h3
-                className="text-xl text-primary mb-4"
-                style={{ fontFamily: SERIF, fontWeight: 400 }}
-              >
-                {offer.title}
-              </h3>
-              <p
-                className="text-foreground/70 leading-relaxed mb-6 text-[18px] flex-grow"
-                style={{ fontFamily: SANS, fontWeight: 300 }}
-              >
-                {offer.body}
+                {g.corporate.title}
               </p>
-              <div className="mt-auto">
+              {closeButton}
+            </div>
+            <div className="px-6 lg:px-12 pt-6 lg:pt-8 pb-10 lg:pb-12">
+              {/* Header */}
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_44%] gap-12 lg:gap-24 mb-20 items-end">
+                <div>
+                  <p
+                    className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
+                    style={{ fontFamily: SANS, fontWeight: 500 }}
+                  >
+                    {c.corporate.eyebrow}
+                  </p>
+                  <h2
+                    className="text-4xl lg:text-5xl text-primary leading-tight"
+                    style={{ fontFamily: SERIF, fontWeight: 400 }}
+                  >{c.corporate.titleLine}<br /><em>{c.corporate.titleEm}</em></h2>
+                </div>
+                <div>
+                  <p
+                    className="text-foreground/70 leading-relaxed text-[19px]"
+                    style={{ fontFamily: SANS, fontWeight: 300 }}
+                  >{c.corporate.intro}</p>
+                </div>
+              </div>
+
+              {/* Does this sound familiar? */}
+              <div className="mb-20 -mx-6 lg:-mx-12 px-6 lg:px-16 py-14 border-t border-b border-border">
+                <div className="flex flex-col lg:flex-row gap-0">
+                  <div className="lg:pr-14 lg:border-r border-border flex-shrink-0 lg:w-80 mb-10 lg:mb-0">
+                    <div className="w-8 h-0.5 bg-accent mb-5" />
+                    <h3
+                      className="text-3xl text-primary mb-4"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
+                    >
+                      {c.corporate.familiarHeading}
+                    </h3>
+                    <p
+                      className="text-foreground/60 text-[16px] leading-relaxed"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {c.corporate.familiarLead}
+                    </p>
+                    <p className="mt-4" />
+                  </div>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:pl-14 flex-1">
+                    {c.corporate.familiarItems.map((text, i) => (
+                      <div key={i}>
+                        <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center text-primary mb-4">
+                          {familiarIcons[i]}
+                        </div>
+                        <p
+                          className="text-foreground/70 leading-relaxed text-[16px]"
+                          style={{ fontFamily: SANS, fontWeight: 300 }}
+                        >
+                          {text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-center pt-8 border-t border-border">
+                  <p
+                    className="text-xl text-primary mb-2 not-italic"
+                    style={{ fontFamily: SERIF, fontWeight: 400 }}
+                  >
+                    {c.corporate.connectedHeading}
+                  </p>
+                  <p
+                    className="italic text-accent text-[17px]"
+                    style={{ fontFamily: SERIF }}
+                  >
+                    {c.corporate.connectedLine}
+                  </p>
+                </div>
+              </div>
+
+              {/* Four offerings */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-border">
+                {c.corporate.offers.map((offer, i) => (
+                  <div
+                    key={offer.icon}
+                    className={`p-10 border-border hover:bg-card transition-colors duration-300 group flex flex-col ${
+                      i % 2 === 0 ? "border-r" : ""
+                    } ${i < 2 ? "border-b" : ""}`}
+                  >
+                    <span
+                      className="text-xs tracking-[0.25em] text-accent uppercase mb-5 block"
+                      style={{ fontFamily: SANS, fontWeight: 500 }}
+                    >
+                      {offer.icon}
+                    </span>
+                    <h3
+                      className="text-xl text-primary mb-4"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
+                    >
+                      {offer.title}
+                    </h3>
+                    <p
+                      className="text-foreground/70 leading-relaxed mb-6 text-[18px] flex-grow"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {offer.body}
+                    </p>
+                    <div className="mt-auto">
+                      <p
+                        className="text-muted-foreground text-[16px]"
+                        style={{ fontFamily: SANS }}
+                      >
+                        {offer.tags}
+                      </p>
+                      {"featuredProgram" in offer && (
+                        <div className="mt-5 border-t border-border pt-4">
+                          <p
+                            className="text-xs tracking-[0.2em] text-muted-foreground uppercase mb-1.5"
+                            style={{ fontFamily: SANS, fontWeight: 500 }}
+                          >
+                            {offer.featuredLabel}
+                          </p>
+                          <p
+                            className="text-[18px] leading-snug text-primary"
+                            style={{ fontFamily: SANS, fontWeight: 500 }}
+                          >
+                            {offer.featuredProgram}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Measure what matters box */}
+              <div className="mt-0 border border-border border-t-0 p-10 lg:p-12 bg-background">
+                <h3
+                  className="text-2xl text-primary mb-3"
+                  style={{ fontFamily: SERIF, fontWeight: 400 }}
+                >
+                  {c.corporate.measureHeading}
+                </h3>
+                <p
+                  className="italic text-accent mb-5 text-[17px]"
+                  style={{ fontFamily: SERIF }}
+                >
+                  {c.corporate.measureLine1}
+                </p>
+                <p
+                  className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
+                  style={{ fontFamily: SANS, fontWeight: 300 }}
+                >
+                  {c.corporate.measurePara1}
+                </p>
+                <p
+                  className="italic text-accent mb-5 text-[17px]"
+                  style={{ fontFamily: SERIF }}
+                >
+                  {c.corporate.measureLine2}
+                </p>
+                <p
+                  className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
+                  style={{ fontFamily: SANS, fontWeight: 300 }}
+                >
+                  {c.corporate.measurePara2}
+                </p>
                 <p
                   className="text-muted-foreground text-[16px]"
                   style={{ fontFamily: SANS }}
                 >
-                  {offer.tags}
+                  {c.corporate.measureTags}
                 </p>
-                {"featuredProgram" in offer && (
-                  <div className="mt-5 border-t border-border pt-4">
-                    <p
-                      className="text-xs tracking-[0.2em] text-muted-foreground uppercase mb-1.5"
-                      style={{ fontFamily: SANS, fontWeight: 500 }}
+              </div>
+              {/* Corporate CTA */}
+              <p
+                className="mt-6 text-foreground/70 text-[17px] text-center"
+                style={{ fontFamily: SANS, fontWeight: 300 }}
+              >
+                {c.corporate.ctaLead}{" "}
+                <a href="#contact" className="text-accent">
+                  <strong>{c.corporate.ctaLink}</strong>
+                </a>
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Panel B: Institutional Partnerships */}
+        {activeTrack === "partnerships" && (
+          <div
+            id="org-panel-partnerships"
+            className="mt-10 lg:mt-14 border border-border bg-background scroll-mt-32 animate-in fade-in-0 slide-in-from-top-2 duration-300 motion-reduce:animate-none"
+          >
+            <div className="px-6 lg:px-12 pb-10 lg:pb-12">
+              {/* Panel header */}
+              <div className="flex items-center justify-between gap-4 pt-7 lg:pt-9">
+                <p
+                  className="text-xs tracking-[0.3em] text-accent uppercase"
+                  style={{ fontFamily: SANS, fontWeight: 500 }}
+                >
+                  {p.eyebrow}
+                </p>
+                {closeButton}
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_44%] gap-8 lg:gap-24 mt-8 lg:mt-10 mb-20 items-end">
+                <h2
+                  className="text-4xl lg:text-5xl text-primary leading-tight"
+                  style={{ fontFamily: SERIF, fontWeight: 400 }}
+                >
+                  {p.heading}
+                </h2>
+                <div>
+                  <p
+                    className="text-foreground/70 leading-relaxed text-[19px]"
+                    style={{ fontFamily: SANS, fontWeight: 300 }}
+                  >
+                    {p.intro}
+                  </p>
+                </div>
+              </div>
+
+              {/* Where greater impact is needed */}
+              <div className="mb-20 -mx-6 lg:-mx-12 px-6 lg:px-16 py-14 border-t border-b border-border">
+                <div className="flex flex-col lg:flex-row gap-0">
+                  <div className="lg:pr-14 lg:border-r border-border flex-shrink-0 lg:w-80 mb-10 lg:mb-0">
+                    <div className="w-8 h-0.5 bg-accent mb-5" />
+                    <h3
+                      className="text-3xl text-primary mb-4"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
                     >
-                      {offer.featuredLabel}
+                      {p.challengesHeading}
+                    </h3>
+                    <p
+                      className="text-foreground/60 text-[16px] leading-relaxed"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {p.challengesLead}
                     </p>
-                    <p
-                      className="text-[18px] leading-snug text-primary"
+                    <p className="mt-4" />
+                  </div>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:pl-14 flex-1">
+                    {p.challengesItems.map((text, i) => (
+                      <div key={i}>
+                        <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center text-primary mb-4">
+                          {challengeIcons[i]}
+                        </div>
+                        <p
+                          className="text-foreground/70 leading-relaxed text-[16px]"
+                          style={{ fontFamily: SANS, fontWeight: 300 }}
+                        >
+                          {text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-center pt-8 border-t border-border">
+                  <p
+                    className="text-xl text-primary mb-2 not-italic"
+                    style={{ fontFamily: SERIF, fontWeight: 400 }}
+                  >
+                    {p.connectedHeading}
+                  </p>
+                  <p
+                    className="italic text-accent text-[17px]"
+                    style={{ fontFamily: SERIF }}
+                  >
+                    {p.connectedLine}
+                  </p>
+                </div>
+              </div>
+
+              {/* Four focus areas — no images */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-border">
+                {p.focusCards.map((card, i) => (
+                  <div
+                    key={card.num}
+                    className={`p-10 border-border hover:bg-card transition-colors duration-300 group flex flex-col ${
+                      i % 2 === 0 ? "lg:border-r" : ""
+                    } ${i < 2 ? "border-b" : i === 2 ? "border-b lg:border-b-0" : ""}`}
+                  >
+                    <span
+                      className="text-xs tracking-[0.25em] text-accent uppercase mb-5 block"
                       style={{ fontFamily: SANS, fontWeight: 500 }}
                     >
-                      {offer.featuredProgram}
+                      {card.num}
+                    </span>
+                    <h3
+                      className="text-xl text-primary mb-4"
+                      style={{ fontFamily: SERIF, fontWeight: 400 }}
+                    >
+                      {card.title}
+                    </h3>
+                    <p
+                      className="text-foreground/70 leading-relaxed text-[18px]"
+                      style={{ fontFamily: SANS, fontWeight: 300 }}
+                    >
+                      {card.body}
                     </p>
                   </div>
-                )}
+                ))}
               </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Measure what matters box */}
-        <div className="mt-0 border border-border border-t-0 p-10 lg:p-12 bg-background">
-          <h3
-            className="text-2xl text-primary mb-3"
-            style={{ fontFamily: SERIF, fontWeight: 400 }}
-          >
-            {c.corporate.measureHeading}
-          </h3>
-          <p
-            className="italic text-accent mb-5 text-[17px]"
-            style={{ fontFamily: SERIF }}
-          >
-            {c.corporate.measureLine1}
-          </p>
-          <p
-            className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
-            style={{ fontFamily: SANS, fontWeight: 300 }}
-          >
-            {c.corporate.measurePara1}
-          </p>
-          <p
-            className="italic text-accent mb-5 text-[17px]"
-            style={{ fontFamily: SERIF }}
-          >
-            {c.corporate.measureLine2}
-          </p>
-          <p
-            className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
-            style={{ fontFamily: SANS, fontWeight: 300 }}
-          >
-            {c.corporate.measurePara2}
-          </p>
-          <p
-            className="text-muted-foreground text-[16px]"
-            style={{ fontFamily: SANS }}
-          >
-            {c.corporate.measureTags}
-          </p>
-        </div>
-        {/* Corporate CTA */}
-        <p
-          className="mt-6 text-foreground/70 text-[17px] text-center"
-          style={{ fontFamily: SANS, fontWeight: 300 }}
-        >
-          {c.corporate.ctaLead}{" "}
-          <a href="#contact" className="text-accent">
-            <strong>{c.corporate.ctaLink}</strong>
-          </a>
-        </p>
+              {/* Create impact that lasts box */}
+              <div className="mt-0 border border-border border-t-0 p-10 lg:p-12 bg-background">
+                <h3
+                  className="text-2xl text-primary mb-3"
+                  style={{ fontFamily: SERIF, fontWeight: 400 }}
+                >
+                  {p.outcomesHeading}
+                </h3>
+                <p
+                  className="italic text-accent mb-5 text-[17px]"
+                  style={{ fontFamily: SERIF }}
+                >
+                  {p.outcomesLine1}
+                </p>
+                <p
+                  className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
+                  style={{ fontFamily: SANS, fontWeight: 300 }}
+                >
+                  {p.outcomesPara1}
+                </p>
+                <p
+                  className="italic text-accent mb-5 text-[17px]"
+                  style={{ fontFamily: SERIF }}
+                >
+                  {p.outcomesLine2}
+                </p>
+                <p
+                  className="text-foreground/70 leading-relaxed mb-6 text-[18px] max-w-3xl"
+                  style={{ fontFamily: SANS, fontWeight: 300 }}
+                >
+                  {p.outcomesPara2}
+                </p>
+                <p
+                  className="text-muted-foreground text-[16px]"
+                  style={{ fontFamily: SANS }}
+                >
+                  {p.outcomesTags}
+                </p>
+              </div>
+              {/* Partnerships CTA */}
+              <p
+                className="mt-6 text-foreground/70 text-[17px] text-center"
+                style={{ fontFamily: SANS, fontWeight: 300 }}
+              >
+                {p.ctaLead}{" "}
+                <a href="#contact" className="text-accent">
+                  <strong>{p.ctaLink}</strong>
+                </a>
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -1920,13 +2356,41 @@ function Footer({ lang }: SectionProps) {
 }
 
 export default function App({ lang = "en" }: { lang?: Lang }) {
+  const [activeTrack, setActiveTrack] = useState<OrgTrack | null>(null);
+
+  const scrollToId = (id: string) => {
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  const openOrgTrack = (track: OrgTrack) => {
+    setActiveTrack(track);
+    scrollToId(`org-panel-${track}`);
+  };
+
+  const goToGateway = () => {
+    setActiveTrack(null);
+    scrollToId("corporate");
+  };
+
   return (
     <div className="bg-background text-foreground overflow-x-hidden">
-      <NavBar lang={lang} />
+      <NavBar
+        lang={lang}
+        activeTrack={activeTrack}
+        onOpenTrack={openOrgTrack}
+        onGoToGateway={goToGateway}
+      />
       <Hero lang={lang} />
       <Mission lang={lang} />
       <Services lang={lang} />
-      <Corporate lang={lang} />
+      <Corporate
+        lang={lang}
+        activeTrack={activeTrack}
+        onOpenTrack={openOrgTrack}
+        onCloseTrack={() => setActiveTrack(null)}
+      />
       <Programs lang={lang} />
       {SHOW_MEMBERSHIP_PRICING ? <Membership lang={lang} /> : <Community lang={lang} />}
       <Resources lang={lang} />
