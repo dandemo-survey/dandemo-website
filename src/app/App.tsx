@@ -1244,12 +1244,6 @@ function Corporate({ lang, activeTrack, onOpenTrack, onCloseTrack }: CorporatePr
               {/* Header */}
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_44%] gap-12 lg:gap-24 mb-20 items-end">
                 <div>
-                  <p
-                    className="text-xs tracking-[0.3em] text-accent uppercase mb-4"
-                    style={{ fontFamily: SANS, fontWeight: 500 }}
-                  >
-                    {c.corporate.eyebrow}
-                  </p>
                   <h2
                     className="text-4xl lg:text-5xl text-primary leading-tight"
                     style={{ fontFamily: SERIF, fontWeight: 400 }}
