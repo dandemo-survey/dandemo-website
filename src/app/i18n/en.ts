@@ -96,9 +96,9 @@ export const en = {
     experienceEyebrow: "The experience behind DandeMo",
     experienceLead: "DandeMo brings together intersecting perspectives.",
     dimensions: [
-      { label: "PROFESSIONAL", items: "HR & Organizational strategy" },
-      { label: "MULTIDISCIPLINARY", items: "People · Wellbeing · Career" },
-      { label: "MULTICULTURAL", items: "Korea · APAC · Cross-cultural" },
+      { label: "PROFESSIONAL", items: "Organizational Strategy · People Development" },
+      { label: "MULTIDISCIPLINARY", items: "Integration · Wellbeing · Career Empowerment" },
+      { label: "MULTICULTURAL", items: "Korean Context · APAC Expertise · Lived Experience" },
     ],
     teamHeading: "Meet Our People",
     teamTagline: "Different backgrounds. Complementary expertise. A shared purpose.",

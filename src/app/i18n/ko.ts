@@ -94,9 +94,9 @@ export const ko: Content = {
     experienceEyebrow: "DandeMo를 이루는 경험",
     experienceLead: "DandeMo는 다양한 분야의 전문성과 문화적 경험을 결합합니다.",
     dimensions: [
-      { label: "HR·조직 전문성", items: "인사관리 · 조직 전략" },
-      { label: "융합 전문성", items: "인재 개발 · 마음 건강 · 경력 개발" },
-      { label: "다문화 경험", items: "한국 · 아시아태평양 · 문화 간 협업" },
+      { label: "조직·인재 전문성", items: "조직 전략 · 인재 개발" },
+      { label: "융합 전문성", items: "정착·통합 · 마음 건강 · 경력 개발" },
+      { label: "다문화 경험", items: "한국 현장 이해 · 아시아태평양 전문성 · 삶의 경험" },
     ],
     teamHeading: "함께하는 사람들",
     teamTagline: "다양한 배경과 전문성, 하나의 목표.",
