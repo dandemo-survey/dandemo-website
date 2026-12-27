@@ -1659,12 +1659,12 @@ function Resources({ lang }: SectionProps) {
         </div>
 
         {/* Tab navigation */}
-        <div className="flex border-b border-border mb-12 gap-0">
+        <div className="flex border-b border-border mb-12 gap-0 overflow-x-auto">
           {tabKeys.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-6 py-4 text-sm tracking-wide border-b-2 transition-colors duration-200 ${
+                className={`px-3 sm:px-6 py-4 text-[13px] sm:text-sm tracking-wide border-b-2 transition-colors duration-200 shrink-0 whitespace-nowrap ${
                   activeTab === tab
                     ? "border-primary text-primary"
                     : "border-transparent text-muted-foreground hover:text-foreground"
