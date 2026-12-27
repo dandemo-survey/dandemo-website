@@ -13,8 +13,8 @@ export const ko: Content = {
   nav: {
     links: [
       { label: "지원 방식", href: "#services" },
-      { label: "여성 프로그램", href: "#programs" },
       { label: "기업·기관", href: "#corporate" },
+      { label: "여성 프로그램", href: "#programs" },
       { label: "인사이트", href: "#resources" },
       { label: "소개", href: "#about" },
       { label: "커뮤니티", href: "#community" },

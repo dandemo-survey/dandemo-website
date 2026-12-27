@@ -10,8 +10,8 @@ export const en = {
   nav: {
     links: [
       { label: "Our Approach", href: "#services" },
-      { label: "For Her", href: "#programs" },
       { label: "For Organizations", href: "#corporate" },
+      { label: "For Her", href: "#programs" },
       { label: "Insights", href: "#resources" },
       { label: "About", href: "#about" },
       { label: "Community", href: "#community" },

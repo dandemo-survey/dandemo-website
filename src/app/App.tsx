@@ -29,6 +29,10 @@ type SectionProps = { lang: Lang };
 // The “membership” copy in src/app/i18n/en.ts and ko.ts is kept intact for that purpose.
 const SHOW_MEMBERSHIP_PRICING = false;
 
+// Flip to true to bring back the Certificate banner in Programs and the Certificate tab in Resources.
+// All certificate copy in src/app/i18n/en.ts and ko.ts is kept intact for that purpose.
+const SHOW_CERTIFICATE = false;
+
 function LanguageSwitch({ lang, className = "" }: { lang: Lang; className?: string }) {
   const c = content[lang];
   const order: Lang[] = ["en", "ko"];
@@ -573,6 +577,7 @@ function Programs({ lang }: SectionProps) {
         >{c.programs.groupNoteLead}<a href="#contact" className="text-accent"><strong>{c.programs.groupNoteLink}</strong></a></p>
 
         {/* Certificate banner */}
+        {SHOW_CERTIFICATE && (
         <div className="mt-12 border border-border bg-card overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
             <div className="p-10 lg:bor.der-r border-border">
@@ -616,6 +621,7 @@ function Programs({ lang }: SectionProps) {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
@@ -1191,7 +1197,7 @@ function Resources({ lang }: SectionProps) {
   // Resources tab
   const [activeTab, setActiveTab] = useState<"assessment" | "certificate" | "links">("assessment");
 
-  const tabKeys = ["assessment", "certificate", "links"] as const;
+  const tabKeys = (SHOW_CERTIFICATE ? ["assessment", "certificate", "links"] : ["assessment", "links"]) as readonly ("assessment" | "certificate" | "links")[];
 
   return (
     <section id="resources" className="py-24 lg:py-32 bg-background">
@@ -1452,7 +1458,7 @@ function Resources({ lang }: SectionProps) {
         )}
 
         {/* ── Career Enhancement Certificate ── */}
-        {activeTab === "certificate" && (
+        {SHOW_CERTIFICATE && activeTab === "certificate" && (
           <div>
             <div className="mb-10 grid grid-cols-1 lg:grid-cols-[1fr_40%] gap-8 items-end">
               <div>
@@ -1920,8 +1926,8 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
       <Hero lang={lang} />
       <Mission lang={lang} />
       <Services lang={lang} />
-      <Programs lang={lang} />
       <Corporate lang={lang} />
+      <Programs lang={lang} />
       <Resources lang={lang} />
       <About lang={lang} />
       <Stories lang={lang} />
