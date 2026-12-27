@@ -17,18 +17,17 @@ export const ko: Content = {
       { label: "여성 프로그램", href: "#programs" },
       { label: "인사이트", href: "#resources" },
       { label: "소개", href: "#about" },
-      { label: "커뮤니티", href: "#community" },
     ],
-    cta: "상담·문의",
+    cta: "파트너십 문의",
   },
   hero: {
     titleLines: ["다시 일어서는 힘,"],
     titleEm: "새로운 기회로.",
     lede1: "새로운 시작에는 다시 일어서는 힘이 필요합니다.",
     lede2:
-      "DandeMo는 한국에서 새로운 삶을 꾸려 가는 다문화·이주 여성의 정착, 마음 건강, 경력 개발을 지원합니다. 또한 기업·기관과 함께 다문화 인재가 역량을 발휘하고 지속적으로 성장할 수 있는 환경을 만들어 갑니다.",
-    ctaPrimary: "여성 프로그램",
-    ctaSecondary: "기업·기관 서비스 →",
+      "DandeMo는 통합적인 사람 개발과 조직 파트너십을 통해 다문화 포용을 앞당기는 미션 중심 컨설팅입니다. 다문화 여성이 삶과 일에서 역량을 발휘하도록 돕고, 기업·기관이 포용과 마음 건강, 경력 성장을 위한 지속 가능한 기회를 만들 수 있도록 함께합니다.",
+    ctaPrimary: "파트너십 문의",
+    ctaSecondary: "여성 지원 알아보기",
     highlights: [
       {
         title: "다문화 전문성",

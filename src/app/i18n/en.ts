@@ -11,21 +11,20 @@ export const en = {
     links: [
       { label: "Our Approach", href: "#services" },
       { label: "For Organizations", href: "#corporate" },
-      { label: "For Her", href: "#programs" },
+      { label: "For Women", href: "#programs" },
       { label: "Insights", href: "#resources" },
       { label: "About", href: "#about" },
-      { label: "Community", href: "#community" },
     ],
-    cta: "Book a Call",
+    cta: "Partner With Us",
   },
   hero: {
     titleLines: ["Transforming", "Resilience"],
     titleEm: "into Opportunity.",
     lede1: "Resilience is where every journey begins.",
     lede2:
-      "DandeMo walks alongside multicultural and migrant women as they build a life in South Korea, and partners with organizations ready to turn that resilience into lasting opportunity.",
-    ctaPrimary: "For Women",
-    ctaSecondary: "For Organizations →",
+      "DandeMo is a mission-driven consultancy advancing multicultural inclusion through integrated people development and organizational partnerships. We empower multicultural women to thrive in life and work, while helping organizations and institutions create sustainable opportunities for inclusion, wellbeing and career growth.",
+    ctaPrimary: "Partner With Us",
+    ctaSecondary: "Explore Support for Women",
     highlights: [
       {
         title: "Cross-Cultural Expertise",

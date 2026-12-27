@@ -185,18 +185,18 @@ function Hero({ lang }: SectionProps) {
           style={{ fontFamily: SANS, fontWeight: 300 }}
         >{c.hero.lede1}</p>
         <p
-          className="text-foreground/70 max-w-md leading-relaxed mb-12 text-[20px] text-left"
+          className="text-foreground/70 max-w-lg leading-relaxed mb-12 text-[20px] text-left"
           style={{ fontFamily: SANS, fontWeight: 300 }}
         >{c.hero.lede2}</p>
 
         <div className="flex flex-col sm:flex-row gap-4">
           <a
-            href="#programs"
+            href="#corporate"
             className="inline-flex items-center gap-3 px-7 py-4 bg-primary text-primary-foreground text-sm tracking-wide hover:bg-accent transition-colors duration-300 group"
             style={{ fontFamily: SANS, fontWeight: 500 }}
           >{c.hero.ctaPrimary}<ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" /></a>
           <a
-            href="#corporate"
+            href="#programs"
             className="inline-flex items-center gap-3 px-7 py-4 border border-primary text-primary text-sm tracking-wide hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
             style={{ fontFamily: SANS, fontWeight: 500 }}
           >
@@ -1928,10 +1928,10 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
       <Services lang={lang} />
       <Corporate lang={lang} />
       <Programs lang={lang} />
+      {SHOW_MEMBERSHIP_PRICING ? <Membership lang={lang} /> : <Community lang={lang} />}
       <Resources lang={lang} />
       <About lang={lang} />
       <Stories lang={lang} />
-      {SHOW_MEMBERSHIP_PRICING ? <Membership lang={lang} /> : <Community lang={lang} />}
       <Contact lang={lang} />
       <Footer lang={lang} />
     </div>
