@@ -705,7 +705,7 @@ export const en = {
       {
         heading: "Follow",
         links: [
-          { label: "LinkedIn", href: "https://www.linkedin.com/company/dandelion-momentum" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/company/dandemo" },
           { label: "Facebook", href: "https://www.facebook.com/dandemo.official" },
           { label: "Instagram", href: "https://www.instagram.com/dandemo.official/" },
           { label: "KakaoTalk", href: "http://pf.kakao.com/_xfDVxmX" },
