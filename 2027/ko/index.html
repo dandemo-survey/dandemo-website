@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 나의 3가지 키워드</title>
+<meta name="description" content="단데모의 낱말 찾기 게임입니다. 첫 글자와 끝 글자를 눌러 2027년 키워드 3개를 찾아보세요.">
+<link rel="canonical" href="https://dandemo.page/2027/ko/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#2d584a">
+
+<!-- Open Graph (KakaoTalk, Facebook, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DandeMo">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="2027년 나의 3가지 키워드 — DandeMo">
+<meta property="og:description" content="단데모의 낱말 찾기 게임입니다. 첫 글자와 끝 글자를 눌러 2027년 키워드 3개를 찾아보세요.">
+<meta property="og:url" content="https://dandemo.page/2027/ko/">
+<meta property="og:image" content="https://dandemo.page/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노을 진 물가에서 서로의 어깨를 감싸 안은 네 여성과 DandeMo 로고">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 나의 3가지 키워드 — DandeMo">
+<meta name="twitter:description" content="단데모의 낱말 찾기 게임입니다. 첫 글자와 끝 글자를 눌러 2027년 키워드 3개를 찾아보세요.">
+<meta name="twitter:image" content="https://dandemo.page/og-image.jpg">
+<meta name="twitter:image:alt" content="노을 진 물가에서 서로의 어깨를 감싸 안은 네 여성과 DandeMo 로고">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&amp;family=Noto+Sans+KR:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2d584a;--line:#ffffffaa;--ink:#fff;--sun:#f2cf5b;--deep:#1d3d32;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font-family:'Jost', 'Noto Sans KR', Futura, sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:24px 12px}
+h1{font-size:1.7rem;font-weight:600;margin:0 0 8px}
+p{margin:8px 0;line-height:1.5}
+#grid{display:grid;grid-template-columns:repeat(9,1fr);border:1px solid var(--line);margin:16px 0}
+#grid button{aspect-ratio:1;border:1px solid var(--line);background:none;color:var(--ink);font-weight:400;font-size:clamp(14px,4.6vw,21px);font-family:'Jost', 'Noto Sans KR', Futura, sans-serif;padding:0;cursor:pointer}
+#grid button.found{background:var(--sun);color:var(--deep);font-weight:600}
+#grid button.start{box-shadow:inset 0 0 0 3px var(--sun)}
+#words{display:flex;gap:8px;justify-content:center}
+#words span{flex:1;border-bottom:2px solid var(--sun);min-height:36px;font-size:1.15rem;font-weight:600;line-height:36px}
+#again{margin-top:16px;font-weight:600;font-size:1rem;font-family:'Jost', 'Noto Sans KR', Futura, sans-serif;padding:10px 24px;border:0;border-radius:24px;background:var(--sun);color:var(--deep);cursor:pointer}
+footer{margin-top:24px;font-size:1.4rem;font-weight:600}
+footer small{display:block;font-size:.75rem;font-weight:400}
+footer img{display:block;width:100%;max-width:160px;margin:auto}
+.lang{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 2px 4px;font-size:.85rem;line-height:1}
+.lang [aria-current]{color:var(--sun);font-weight:600;padding:4px 2px}
+.lang .sep{color:#ffffff66}
+.lang a{color:#ffffffcc;text-decoration:none;border:1px solid #ffffff66;border-radius:999px;padding:4px 11px}
+.lang a:hover,.lang a:focus-visible{color:var(--ink);border-color:var(--sun)}
+footer a{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:400;color:#ffffffb3;text-decoration:none}
+footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<nav class="lang" aria-label="언어">
+  <a href="/2027/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">|</span><span aria-current="page">한국어</span>
+</nav>
+<h1>2027년, 나를 위한 3가지 키워드는?</h1>
+<p id="msg" aria-live="polite">단어의 첫 글자와 끝 글자를 차례로 눌러주세요.<br>(‘쉼’, ‘꿈’처럼 한 글자 단어는 그 글자를 두 번 누르세요.)</p>
+<div id="grid"></div>
+<div id="words"><span></span><span></span><span></span></div>
+<button id="again">다시 하기</button>
+<footer><img alt="DandeMo, Transforming Resilience into Opportunity" src="/2027/dandemo-logo-white.png" width="640" height="215"><a href="https://dandemo.page/ko/">dandemo.page/ko</a></footer>
+</main>
+<script>
+const rows=["성장일도전용기안정","행복사랑눈배움기회","건강친구치유여유집","집중연결시작열정쉼","나감사확신균형창조","자유성공돈변화평화","조화꽃희망사일사랑","건강단어직장꿈미래","성장자유감사여유아"];
+const list="성장 도전 용기 안정 행복 사랑 배움 기회 건강 친구 치유 여유 집중 연결 시작 열정 쉼 감사 확신 균형 창조 자유 성공 변화 평화 조화 희망 직장 꿈 미래".split(" ");
+const grid=document.getElementById("grid"),msg=document.getElementById("msg"),slots=document.querySelectorAll("#words span");
+let start=null,found=[];
+function build(){
+  grid.innerHTML="";start=null;found=[];slots.forEach(s=>s.textContent="");
+  msg.innerHTML="단어의 첫 글자와 끝 글자를 차례로 눌러주세요.<br>(‘쉼’, ‘꿈’처럼 한 글자 단어는 그 글자를 두 번 누르세요.)";
+  rows.forEach((row,r)=>[...row].forEach((ch,c)=>{
+    const b=document.createElement("button");b.textContent=ch;b.onclick=()=>tap(r,c,b);grid.appendChild(b);
+  }));
+}
+function tap(r,c,b){
+  if(found.length===3)return;
+  if(!start){start={r,c,b};b.classList.add("start");return}
+  const s=start;start=null;s.b.classList.remove("start");
+  const a=Math.min(s.c,c),z=Math.max(s.c,c),word=s.r===r?rows[r].slice(a,z+1):"";
+  if(!list.includes(word)){msg.textContent="숨은 단어가 아니에요. 왼쪽에서 오른쪽으로 다시 찾아보세요.";return}
+  if(found.includes(word)){msg.textContent="이미 찾은 단어예요: "+word;return}
+  for(let i=a;i<=z;i++)grid.children[r*9+i].classList.add("found");
+  slots[found.length].textContent=word;found.push(word);
+  msg.textContent=found.length<3?word+" 찾았어요! "+(3-found.length)+"개 남았어요.":"나의 2027: "+found.join(", ")+". 화면을 캡처해 공유해 주세요!";
+}
+document.getElementById("again").onclick=build;
+build();
+</script>
+</body>
+</html>
