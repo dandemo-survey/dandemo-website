@@ -2242,14 +2242,14 @@ function FAQ({ lang }: SectionProps) {
             {c.faq.items.map((item) => (
               <div key={item.q} className="py-6 first:pt-0 last:pb-0">
                 <dt
-                  className="text-foreground text-base sm:text-lg mb-2"
-                  style={{ fontFamily: SANS, fontWeight: 600 }}
+                  className="text-primary text-base sm:text-lg mb-2"
+                  style={{ fontFamily: SANS, fontWeight: 500 }}
                 >
                   {item.q}
                 </dt>
                 <dd
                   className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed"
-                  style={{ fontFamily: SANS, fontWeight: 400 }}
+                  style={{ fontFamily: SANS, fontWeight: 300 }}
                 >
                   {item.a}
                 </dd>
