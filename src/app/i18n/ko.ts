@@ -670,7 +670,7 @@ export const ko: Content = {
     },
     metaLabels: { email: "이메일", basedIn: "활동 지역", languages: "지원 언어" },
     basedInValue: "대한민국 서울을 기반으로 활동",
-    languagesValue: ["English", "한국어", "中文", "Tiếng Việt"],
+    languagesValue: ["English", "한국어", "中文"],
   },
   faq: {
     eyebrow: "FAQ",

@@ -347,7 +347,7 @@ function Hero({ lang }: SectionProps) {
           ))}
         </div>
         <p className="mt-4 text-[14px] leading-snug text-primary" style={{ fontFamily: SERIF, fontWeight: 500 }}>
-          {c.hero.foundedPrefix}English · <span lang="ko">한국어</span> · <span lang="zh">中文</span> · <span lang="vi">Tiếng Việt</span>
+          {c.hero.foundedPrefix}English · <span lang="ko">한국어</span> · <span lang="zh">中文</span>
           {lang === "ko" ? null : "."}
         </p>
       </div>

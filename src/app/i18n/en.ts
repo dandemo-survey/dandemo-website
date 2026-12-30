@@ -682,7 +682,7 @@ export const en = {
     },
     metaLabels: { email: "Email", basedIn: "Based in", languages: "Languages" },
     basedInValue: "Seoul, South Korea · Connecting worldwide",
-    languagesValue: ["English", "한국어", "中文", "Tiếng Việt"],
+    languagesValue: ["English", "한국어", "中文"],
   },
   faq: {
     eyebrow: "FAQ",
