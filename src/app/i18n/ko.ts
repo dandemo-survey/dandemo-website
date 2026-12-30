@@ -672,10 +672,40 @@ export const ko: Content = {
     basedInValue: "대한민국 서울을 기반으로 활동",
     languagesValue: ["English", "한국어", "中文", "Tiếng Việt"],
   },
+  faq: {
+    eyebrow: "FAQ",
+    heading: "자주 묻는 질문",
+    items: [
+      {
+        q: "DandeMo는 어떤 일을 하나요?",
+        a: "DandeMo는 한국에서 통합 인재 개발, 조직 컨설팅, 기관 파트너십을 통해 다문화 포용을 실현하는 컨설팅입니다.",
+      },
+      {
+        q: "DandeMo는 정부 기관과도 협력하나요?",
+        a: "네. 정부 기관, 다문화가족지원센터, 대학, 지역사회 단체와 함께 다문화 포용과 역량 강화를 위한 프로그램을 만들어 가고 있습니다.",
+      },
+      {
+        q: "다문화 일터를 위한 교육도 제공하나요?",
+        a: "네. 문화 간 소통, 포용적 리더십, 구성원 적응·통합, 다문화 인재 개발을 주제로 한 맞춤형 교육, 코칭, 컨설팅을 제공합니다.",
+      },
+      {
+        q: "다문화 여성은 어떻게 지원하나요?",
+        a: "맞춤형 지원과 협력 프로그램을 통해 문화적 정착·통합, 마음 건강, 경력 개발 및 역량 강화를 하나로 잇는 통합적 접근으로 함께합니다.",
+      },
+      {
+        q: "기업이나 기관이 다문화 여성 대상 프로그램을 후원할 수 있나요?",
+        a: "네. 예비 파트너와 함께 후원 워크숍, 경력 개발 이니셔티브, 마음 건강 프로그램, 소셜 임팩트 파트너십을 논의하고 추진합니다.",
+      },
+      {
+        q: "어떤 언어로 지원하나요?",
+        a: "DandeMo 전문 네트워크는 영어, 한국어, 중국어를 지원합니다. 프로그램 필요에 따라 추가 언어 지원도 논의할 수 있습니다.",
+      },
+    ],
+  },
   footer: {
     tagline: "다시 일어서는 힘, 새로운 기회로",
     description:
-      "DandeMo는 한국 전역의 다문화·이주 여성, 그리고 이들을 지원하는 조직과 함께합니다.",
+      "다문화·이주 여성의 역량을 키우고, 포용적인 일터를 조성하며, 한국에서 의미 있는 기회를 만들어 가는 소셜 임팩트 이니셔티브입니다.",
     columns: [
       {
         heading: "서비스",
@@ -687,16 +717,16 @@ export const ko: Content = {
         ],
       },
       {
-        heading: "소개",
+        heading: "둘러보기",
         links: [
           { label: "DandeMo 소개", href: "#about" },
-          { label: "이야기", href: "#stories" },
           { label: "커뮤니티", href: "#community" },
           { label: "인사이트", href: "#resources" },
+          { label: "자주 묻는 질문", href: "#faq" },
         ],
       },
       {
-        heading: "팔로우",
+        heading: "소통하기",
         links: [
           { label: "LinkedIn", href: "https://www.linkedin.com/company/dandemo" },
           { label: "Facebook", href: "https://www.facebook.com/dandemo.official" },

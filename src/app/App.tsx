@@ -2220,6 +2220,48 @@ function Stories({ lang }: SectionProps) {
   );
 }
 
+function FAQ({ lang }: SectionProps) {
+  const c = content[lang];
+  return (
+    <section id="faq" className="py-24 lg:py-32 bg-background scroll-mt-28">
+      <div className="max-w-4xl mx-auto px-6 lg:px-12">
+        <div className="bg-card border border-border rounded-2xl p-8 sm:p-10 lg:p-12 shadow-sm">
+          <p
+            className="text-xs tracking-[0.3em] text-accent uppercase mb-3"
+            style={{ fontFamily: SANS, fontWeight: 500 }}
+          >
+            {c.faq.eyebrow}
+          </p>
+          <h2
+            className="text-3xl sm:text-4xl text-primary mb-8"
+            style={{ fontFamily: SERIF, fontWeight: 400 }}
+          >
+            {c.faq.heading}
+          </h2>
+          <dl className="divide-y divide-border">
+            {c.faq.items.map((item) => (
+              <div key={item.q} className="py-6 first:pt-0 last:pb-0">
+                <dt
+                  className="text-foreground text-base sm:text-lg mb-2"
+                  style={{ fontFamily: SANS, fontWeight: 600 }}
+                >
+                  {item.q}
+                </dt>
+                <dd
+                  className="text-muted-foreground text-sm sm:text-[15px] leading-relaxed"
+                  style={{ fontFamily: SANS, fontWeight: 400 }}
+                >
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact({ lang }: SectionProps) {
   const c = content[lang];
   const cards = [
@@ -2443,6 +2485,7 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
       <Resources lang={lang} />
       <About lang={lang} />
       <Stories lang={lang} />
+      <FAQ lang={lang} />
       <Contact lang={lang} />
       <Footer lang={lang} />
     </div>

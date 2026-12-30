@@ -684,10 +684,40 @@ export const en = {
     basedInValue: "Seoul, South Korea · Connecting worldwide",
     languagesValue: ["English", "한국어", "中文", "Tiếng Việt"],
   },
+  faq: {
+    eyebrow: "FAQ",
+    heading: "Frequently Asked Questions",
+    items: [
+      {
+        q: "What does DandeMo do?",
+        a: "DandeMo is a mission-driven consultancy supporting multicultural inclusion through integrated people development, organizational consulting and institutional partnerships in South Korea.",
+      },
+      {
+        q: "Does DandeMo collaborate with government institutions?",
+        a: "DandeMo welcomes collaboration with government agencies, multicultural family centers, universities and community organizations to develop programs supporting multicultural inclusion and empowerment.",
+      },
+      {
+        q: "Can DandeMo provide training for multicultural workplaces?",
+        a: "DandeMo offers tailored training, coaching and consulting focused on cross-cultural communication, inclusive leadership, employee integration and multicultural talent development.",
+      },
+      {
+        q: "How does DandeMo support multicultural women?",
+        a: "Our integrated approach brings together cultural integration, mental wellbeing and career empowerment through personalized support and collaborative programs.",
+      },
+      {
+        q: "Can organizations sponsor programs for multicultural women?",
+        a: "DandeMo works with prospective partners to explore sponsored workshops, career development initiatives, wellbeing programs and social impact partnerships.",
+      },
+      {
+        q: "What languages does DandeMo support?",
+        a: "Our professional network includes English, Korean and Chinese-language capabilities. Additional language support can be discussed according to program needs.",
+      },
+    ],
+  },
   footer: {
     tagline: "Transforming Resilience into Opportunity",
     description:
-      "DandeMo partners with multicultural and migrant women, and the organizations that support them, across South Korea.",
+      "A social impact initiative dedicated to empowering multicultural and migrant women, fostering inclusive workplaces and creating meaningful opportunities in South Korea.",
     columns: [
       {
         heading: "Services",
@@ -699,16 +729,16 @@ export const en = {
         ],
       },
       {
-        heading: "Company",
+        heading: "Explore",
         links: [
           { label: "About", href: "#about" },
-          { label: "Stories", href: "#stories" },
-          { label: "Community", href: "#community" },
+          { label: "Communities", href: "#community" },
           { label: "Insights", href: "#resources" },
+          { label: "FAQ", href: "#faq" },
         ],
       },
       {
-        heading: "Follow",
+        heading: "Connect",
         links: [
           { label: "LinkedIn", href: "https://www.linkedin.com/company/dandemo" },
           { label: "Facebook", href: "https://www.facebook.com/dandemo.official" },
