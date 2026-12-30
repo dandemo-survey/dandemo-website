@@ -2324,7 +2324,7 @@ function Contact({ lang }: SectionProps) {
               label: c.contact.metaLabels.languages,
               value: (
                 <>
-                  {c.contact.languagesValue[0]} · <span lang="ko" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>{c.contact.languagesValue[1]}</span> · <span lang="zh" style={{ fontFamily: "'Noto Sans SC', sans-serif" }}>{c.contact.languagesValue[2]}</span> · <span lang="vi">{c.contact.languagesValue[3]}</span>.
+                  {c.contact.languagesValue[0]} · <span lang="ko" style={{ fontFamily: "'Noto Sans KR', sans-serif" }}>{c.contact.languagesValue[1]}</span> · <span lang="zh" style={{ fontFamily: "'Noto Sans SC', sans-serif" }}>{c.contact.languagesValue[2]}</span>.
                 </>
               ),
             },
